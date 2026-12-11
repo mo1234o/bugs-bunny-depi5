@@ -1,147 +1,180 @@
-# depi-r5 — Salla Bug Bounty Engagement
+<div align="center">
 
-**Bugs Bunny Team** · Bug Bounty Report `SRT-2026-001` · Engagement window: 18–29 Oct 2026
+<img src="team-logo.png" width="120" alt="Bugs Bunny Team"/>
 
-Authorized security assessment of the Salla recycling platform's two client-facing applications. All testing was performed against local, isolated copies of the targets provided by the program owner. No production systems were touched.
+# Bugs Bunny Team
+
+### Authorized Penetration Testing & Bug Bounty Engagement
+
+**Salla Recycling Platform — Mobile Web Applications**
+
+[![Report](https://img.shields.io/badge/Report-SRT--2026--001-blue)]()
+[![Findings](https://img.shields.io/badge/Findings-17-red)]()
+[![Critical](https://img.shields.io/badge/Critical-6-critical)]()
+[![Status](https://img.shields.io/badge/Status-Delivered-success)]()
+
+*Engagement window: 18–29 October 2026 · Classification: Bug Bounty Submission*
+
+</div>
 
 ---
 
-## Executive Summary
+## Overview
 
-| Metric | Value |
+This repository documents a complete, authorized security assessment of two client-facing applications in the Salla recycling platform ecosystem:
+
+| Target | File | Description |
+|---|---|---|
+| Customer / Courier App | `salla-app.html` | Arabic-first (RTL) mobile-web build, ~127 KB single-file |
+| Merchant App | `salla-merchant-app.html` | Merchant dashboard build, ~104 KB single-file |
+
+All testing was conducted against **local, isolated copies** provided by the program owner. No production infrastructure was accessed.
+
+### Headline Metrics
+
+| Severity | Count |
 |---|---|
-| Findings | **17** (PT-01 → PT-17) |
-| Critical | 6 |
-| High | 3 |
-| Medium | 7 |
-| Low | 1 |
-| Apps assessed | 2 (`salla-app.html`, `salla-merchant-app.html`) |
-| Methodology | OWASP MASVS / MSTG, manual static + dynamic analysis |
+| 🔴 Critical | **6** |
+| 🟠 High | **3** |
+| 🟡 Medium | **7** |
+| ⚪ Low | **1** |
+| **Total** | **17** |
 
-The engagement identified systemic client-side trust failures: hardcoded OTP, forgeable session state, unsigned wallet balances, predictable session tokens enabling cross-tenant account takeover, and a fully client-side business logic layer. Several findings chain into direct financial fraud.
+> **Bottom line:** the applications implement authentication, session management, wallet operations, and business logic entirely on the client. Every trust boundary assumed by the design is attacker-controlled, resulting in direct paths to account takeover and financial fraud.
 
 ---
 
-## Repository Structure
+## Engagement Team
+
+| Name | Role | Focus Area |
+|---|---|---|
+| **Mostafa R. Algezawy** | Engagement Lead / Red Team Lead | Scope, rules of engagement, oversight, sign-off |
+| **Shorouk Mohamed Hamdan** | Mobile Security Analyst | MASVS-STORAGE / MASVS-AUTH, OTP & session flows |
+| **Mohamed Farouk Ahmed Shafik** | Application Security Analyst | Static code review, authZ logic, threat modeling |
+| **Amr Ismail Abdelazeem Ismail** | Penetration Tester | Dynamic exploitation, token forgery, PoC development |
+| **Mohamed Ahmed Elsayed Zahran** | QA / Exploit Validation + Report | Independent reproduction, evidence integrity, reporting |
+
+---
+
+## Repository Layout
 
 ```
-pentest-demo/
-├── PENTEST-TERMINAL.bat      # Interactive pentest terminal (Windows)
-├── pentest.js                # Automated test suite (Puppeteer + Chrome/Edge)
-├── verify.js                 # Quick verification script
-├── banner.js                 # CLI banner generator (5 variants + tips)
-├── bugsbunny_banner.py       # Python banner equivalent
-├── package.json              # Dependencies: puppeteer-core, ws
-├── salla-app.html            # Target 1 — Customer/Courier app (in-scope copy)
-├── salla-merchant-app.html   # Target 2 — Merchant app (in-scope copy)
-├── evidence/                 # Screenshots + localStorage dumps per finding
-├── SALLA-PENTEST-REPORT.html # Full professional report
-├── PENTEST-REPORT.html       # Arabic report edition
-├── TEAM-CHAT.html            # Engagement team chat archive
-├── TEAM.html                 # Team roster
-├── WORKPLAN.html / .md       # 10-day engagement plan
-└── team-logo.png             # Team branding
+├── README.md                  ← you are here
+├── SALLA-PENTEST-REPORT.html  ← full technical report (17 findings)
+├── PENTEST-REPORT.html        ← Arabic report edition
+├── WORKPLAN.md / .html        ← 10-day engagement plan
+├── TEAM.html                  ← team roster
+├── TEAM-CHAT.html             ← engagement communication archive
+│
+├── pentest.js                 ← automated exploitation suite
+├── verify.js                  ← regression verification script
+├── PENTEST-TERMINAL.bat       ← interactive Windows terminal
+├── banner.js                  ← CLI banner engine (Node)
+├── bugsbunny_banner.py        ← CLI banner engine (Python)
+│
+├── salla-app.html             ← in-scope target copy (customer)
+├── salla-merchant-app.html    ← in-scope target copy (merchant)
+│
+├── evidence/                  ← screenshots & storage dumps per finding
+└── team-logo.png
 ```
 
 ---
 
 ## Quick Start
 
-### Requirements
+### Prerequisites
 
 - Windows 10/11
 - Node.js ≥ 18
-- Google Chrome **or** Microsoft Edge (Edge is preinstalled on Windows)
+- Google Chrome **or** Microsoft Edge (preinstalled on Windows)
 
-Dependencies are vendored in `node_modules/` — no `npm install` required.
+Dependencies are vendored — **no `npm install` required**.
 
-### Run the test suite
+### Run the Assessment
 
 ```bat
-:: Interactive menu (recommended)
-PENTEST-TERMINAL.bat
+PENTEST-TERMINAL.bat          :: interactive menu (1–6)
 
-:: Or directly via Node
-node pentest.js full        :: customer + merchant suites
-node pentest.js customer    :: auth / OTP / wallet / storage
-node pentest.js merchant    :: tokens / IDOR / DB tamper
+node pentest.js full          :: complete suite (both apps)
+node pentest.js customer      :: auth · OTP · wallet · storage
+node pentest.js merchant      :: tokens · IDOR · DB tampering
+node verify.js                :: re-verify exploit primitives
 ```
 
-The runner starts a local HTTP server on a random port, launches a headless browser, executes the attack modules, and writes timestamped screenshots + state dumps into `evidence/`.
+The runner binds a local HTTP server on a random port, launches a headless browser instance, executes each attack module sequentially, and writes timestamped evidence into `evidence/`.
 
-### Banner utilities
+### Utility Commands
 
 ```bat
-node banner.js              :: random banner + tip
-node banner.js -n 4         :: banner #4 (metasploit-style counters)
-node banner.js --list       :: list all banners
-node banner.js --no-color   :: plain output
-python bugsbunny_banner.py  :: Python equivalent
+node banner.js                :: random banner + tip
+node banner.js --list         :: enumerate banners
+node banner.js --no-color     :: plain-text output
+python bugsbunny_banner.py    :: Python equivalent
 ```
 
 ---
 
-## Test Scripts
+## Findings Matrix
 
-| Script | Purpose |
-|---|---|
-| `pentest.js` | Core automation. Serves the target HTML files over HTTP, drives Chrome/Edge via Puppeteer, and executes attack modules: OTP brute-force candidates, forged `localStorage` sessions, wallet balance injection, merchant token forgery, client-side DB tampering, and auth-bypass flows. Emits `[module]` / `[VULN]` / `[shot]` log lines and captures evidence per module. |
-| `verify.js` | Lightweight re-check of the key exploit primitives (OTP acceptance, storage tamper, token forgery) for regression testing after remediation. |
-| `banner.js` | Terminal banner engine — 5 ASCII variants (team logo, hoodie bunny, scan screen, metasploit counters, "What's up, Doc?") plus randomized tips. |
-| `bugsbunny_banner.py` | Python port of the banner engine for non-Node environments. |
-
----
-
-## Findings Overview
-
-| ID | Finding | Severity | Discovery Method | Remediation |
+| ID | Finding | Severity | Discovery | Remediation |
 |---|---|---|---|---|
-| PT-01 | Hardcoded OTP `123456` bypasses authentication | Critical | Static review of auth flow; dynamic OTP submission | Server-side OTP generation, short TTL, attempt throttling |
-| PT-02 | Auth state forgeable via `localStorage` | Critical | Injected `logged:true` state before page load | Server-issued signed session tokens (JWT + rotation) |
-| PT-03 | Wallet balance tamperable via unsigned state | Critical | Modified `avail/reserved/pending` keys in storage | Server-authoritative ledger; client displays only |
-| PT-04 | Predictable session tokens → cross-tenant ATO | Critical | Forged `demo:a-st2` token in fresh context | Cryptographically random tokens, server-side validation |
-| PT-05 | Entire backend dataset client-side (prices, passwords, redemptions) | Critical | `localStorage` dump analysis | Move all data server-side; never ship credentials |
-| PT-06 | Default credentials on every account/branch | Critical | Credential enumeration (`nakheel/12345678`) | Forced password change, Argon2id hashing, no defaults |
-| PT-07 | Entire business logic executed client-side | High | Static review — all decisions in JS | Re-implement rules server-side |
-| PT-08 | Courier settlement credits wallet on self-declared amount | High | Business-logic abuse of `declared` field | Server-verified settlement with caps + review queue |
-| PT-09 | Session bearer token stored in `localStorage` | High | Storage inspection | HttpOnly + Secure + SameSite cookies |
-| PT-10 | Authorization enforced only in client code (IDOR) | High | Cross-account token/object reuse | Server-side authorization checks on every request |
-| PT-11 | Plaintext password storage | Medium | `localStorage` dump — cleartext creds | Hash server-side; never persist passwords |
-| PT-12 | Unbounded base64 media in `localStorage` | Medium | Storage quota exhaustion test | Object storage + signed URLs, size limits |
-| PT-13 | Third-party scripts without SRI | Medium | CDN script tag review | Add `integrity` + `crossorigin` attributes |
-| PT-14 | Predictable, replayable redemption codes | Medium | Code pattern analysis | CSPRNG codes, single-use, expiry |
-| PT-15 | No rate limiting or account lockout | Low | OTP endpoint fuzzing | Rate limit + exponential backoff + lockout |
-| PT-16 | Sensitive PII persisted unencrypted on-device | Medium | Storage dump PII review | Minimize storage, encrypt at rest |
-| PT-17 | Password policy enforced client-side only | Medium | Policy bypass test | Enforce policy server-side |
+| PT-01 | Hardcoded OTP `123456` bypasses authentication entirely | 🔴 Critical | Static auth-flow review + dynamic OTP submission | Server-generated OTP, short TTL, attempt throttling |
+| PT-02 | Authentication state forgeable via `localStorage` | 🔴 Critical | Pre-load state injection (`logged:true`) | Server-issued signed sessions with rotation |
+| PT-03 | Wallet balance tampering via unsigned client state | 🔴 Critical | `avail/reserved/pending` key modification | Server-authoritative ledger |
+| PT-04 | Predictable session tokens → cross-tenant ATO | 🔴 Critical | Forged `demo:a-st2` in fresh browser context | CSPRNG tokens + server-side validation |
+| PT-05 | Entire backend dataset shipped client-side | 🔴 Critical | `localStorage` dump (accounts, plaintext passwords, products) | Zero-trust data layer; secrets never reach client |
+| PT-06 | Default credentials on every account & branch | 🔴 Critical | Credential enumeration (`nakheel/12345678`) | Forced rotation, Argon2id hashing, no defaults |
+| PT-07 | Business logic executed entirely client-side | 🟠 High | Static review — all decisions in JS | Re-implement enforcement server-side |
+| PT-08 | Courier settlement credits self-declared amount | 🟠 High | `declared` field abuse | Server-verified settlement, caps, review queue |
+| PT-09 | Session bearer token in `localStorage` | 🟠 High | Storage inspection | `HttpOnly` + `Secure` + `SameSite` cookies |
+| PT-10 | Authorization enforced only in client code (IDOR) | 🟠 High | Cross-account token & object reuse | Per-request server authorization |
+| PT-11 | Plaintext password storage | 🟡 Medium | Storage dump — cleartext credentials | Server-side hashing only |
+| PT-12 | Unbounded base64 media → storage DoS | 🟡 Medium | Quota exhaustion test | Object storage + signed URLs + size limits |
+| PT-13 | Third-party scripts without SRI | 🟡 Medium | CDN tag review | `integrity` + `crossorigin` attributes |
+| PT-14 | Predictable, replayable redemption codes | 🟡 Medium | Pattern analysis | CSPRNG codes, single-use, expiry |
+| PT-15 | No rate limiting / account lockout | ⚪ Low | OTP endpoint fuzzing | Rate limits, backoff, lockout policy |
+| PT-16 | Sensitive PII persisted unencrypted | 🟡 Medium | Storage dump PII review | Data minimization + encryption at rest |
+| PT-17 | Password policy enforced client-side only | 🟡 Medium | Policy bypass test | Server-side policy enforcement |
 
-Full technical detail — CVSS vectors, CWE mappings, reproduction steps, and evidence — is in `SALLA-PENTEST-REPORT.html` and the Word edition delivered to the program.
-
----
-
-## Evidence
-
-`evidence/` contains timestamped screenshots for every finding plus raw `localStorage` dumps (`user-app-localstorage-dump.json`, `merchant-localstorage-dump.json`) captured during exploitation.
+Each finding is documented with CVSS vector, CWE mapping, reproduction steps, and screenshot evidence in `SALLA-PENTEST-REPORT.html`.
 
 ---
 
-## Team
+## Evidence Archive
 
-**Bugs Bunny Team** — 5 members
-
-| Member | Role |
-|---|---|
-| Mostafa R. Algezawy | Engagement Lead / Red Team Lead |
-| Shorouk Mohamed Hamdan | Mobile Security Analyst |
-| Mohamed Farouk Ahmed Shafik | Application Security Analyst |
-| Amr Ismail Abdelazeem Ismail | Penetration Tester |
-| Mohamed Ahmed Elsayed Zahran | QA / Exploit Validation + Report |
-
-See `TEAM.html` for full roster and `WORKPLAN.md` for the 10-day engagement plan.
+```
+evidence/
+├── 01-user-login.png                  05-merchant-login.png
+├── 02-user-otp-page.png               06-merchant-products-nakheel.png
+├── 03-user-home-after-login.png       07-merchant-db-tampered.png
+├── 04-user-balance-tampered.png       08-merchant-token-forgery-nile.png
+└── 09-user-auth-bypass-no-otp.png
+├── user-app-localstorage-dump.json
+└── merchant-localstorage-dump.json
+```
 
 ---
 
-## Disclaimer
+## Methodology
 
-This repository documents an **authorized** bug bounty engagement. All targets are local in-scope copies provided for assessment. Findings are reported responsibly through the program's coordinated disclosure process. No real user data was accessed or exfiltrated.
+1. **Reconnaissance** — target profiling, architecture inference from single-file builds
+2. **Static analysis** — full manual review of embedded JavaScript, storage schema, and auth flows
+3. **Threat modeling** — trust-boundary mapping across both applications
+4. **Dynamic exploitation** — scripted attacks via Puppeteer-driven Chrome/Edge
+5. **Validation** — independent reproduction of every finding by QA
+6. **Reporting** — CVSS/CWE scoring, remediation mapping, evidence packaging
 
-![Bugs Bunny Team](team-logo.png)
+Frameworks: **OWASP MASVS / MSTG**, OWASP Testing Guide, PTES-aligned workflow.
+
+---
+
+## Responsible Disclosure
+
+This assessment was **authorized** under the program's bug bounty terms. Testing was confined to provided local copies. All findings were reported through coordinated disclosure. No real user data was accessed, modified, or exfiltrated.
+
+<div align="center">
+
+*Bugs Bunny Team — we find what others miss.*
+
+</div>
