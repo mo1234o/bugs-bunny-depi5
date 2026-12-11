@@ -1,0 +1,3 @@
+{
+  "salla-app-v2": "{\"v\":1,\"logged\":true,\"setupDone\":true,\"setupRole\":\"user\",\"mode\":\"user\",\"seq\":0,\"user\":{\"name\":\"أحمد محمد\",\"phone\":\"01012345678\",\"gov\":\"القاهرة\",\"center\":\"مدينة نصر\",\"cardNo\":\"\",\"courier\":null,\"cdraft\":{\"vehicle\":\"دراجة نارية\",\"p\":0,\"id\":0,\"l\":0}},\"avail\":750000,\"pending\":100000,\"reserved\":250000,\"used\":0,\"held\":{},\"orders\":[],\"redemptions\":[],\"tx\":[],\"notes\":[],\"pkgs\":[],\"ratings\":[],\"stores\":[],\"cart\":{\"sid\":null,\"q\":{},\"bal\":null,\"br\":0},\"mk\":{\"gov\":\"\",\"center\":\"\"},\"pk\":{\"gov\":\"\",\"center\":\"\"},\"storeQ\":\"\",\"draft\":null,\"otp\":\"01012345678\"}"
+}

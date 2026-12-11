@@ -1,0 +1,18 @@
+{
+  "name": "pentest-demo",
+  "version": "1.0.0",
+  "description": "Portable Salla pentest demo - bat terminal",
+  "scripts": {
+    "test": "node pentest.js full",
+    "customer": "node pentest.js customer",
+    "merchant": "node pentest.js merchant",
+    "banner": "node banner.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

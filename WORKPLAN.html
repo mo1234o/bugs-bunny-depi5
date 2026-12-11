@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خطة عمل اختبار الاختراق — تطبيق سلة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#0f172a;color:#e2e8f0;padding:32px 16px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:24px;color:#fff}
+.sub{color:#94a3b8;margin:8px 0 24px}
+table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:14px;overflow:hidden;font-size:13.5px}
+th{background:#0f172a;color:#4ade80;padding:12px 10px;text-align:right;border-bottom:1px solid #334155}
+td{padding:12px 10px;border-bottom:1px solid #334155;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.day{font-weight:800;color:#4ade80;white-space:nowrap}
+.who{color:#93c5fd;font-weight:700}
+.load{background:#334155;border-radius:8px;height:10px;margin-top:6px;position:relative}
+.load i{position:absolute;inset-inline-start:0;top:0;bottom:0;border-radius:8px;background:#22c55e}
+.gantt{display:grid;grid-template-columns:130px repeat(10,1fr);gap:4px;margin-top:28px}
+.ghead{font-size:11px;color:#64748b;text-align:center;padding:4px}
+.glabel{font-size:12px;color:#cbd5e1;padding:6px 4px}
+.gcell{height:34px;border-radius:8px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:10px;color:#475569}
+.gcell.on{background:#166534;color:#bbf7d0;font-weight:700}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+.note{background:#0c2d1f;border:1px solid #166534;border-radius:10px;padding:14px 18px;color:#bbf7d0;font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>خطة عمل اختبار الاختراق — تطبيق سلة</h1>
+<p class="sub">فترة التنفيذ: <b style="color:#4ade80">الأحد 18 أكتوبر → الخميس 29 أكتوبر 2026</b> — 10 أيام عمل (أحد–خميس) | الفريق: 5 أعضاء</p>
+
+<table>
+<tr><th>اليوم</th><th>التاريخ</th><th>المهام</th><th>المسؤول</th><th>الحمل</th></tr>
+<tr><td class="day">1</td><td>أحد 18/10</td><td>Kickoff: نطاق العمل، بيئة الاختبار المعزولة، تقسيم المهام، اتفاقيات التوثيق</td><td class="who">مصطفى رجب + شروق حمدان</td><td><div class="load"><i style="width:40%"></i></div></td></tr>
+<tr><td class="day">2</td><td>اثنين 19/10</td><td>Recon + مراجعة ساكنة شاملة لتطبيق المستخدم (JS، localStorage، auth flow)</td><td class="who">محمد فاروق شفيق</td><td><div class="load"><i style="width:100%"></i></div></td></tr>
+<tr><td class="day">3</td><td>ثلاثاء 20/10</td><td>مراجعة ساكنة لتطبيق التاجر + بناء threat model مشترك للفريق</td><td class="who">محمد فاروق + عمرو إسماعيل</td><td><div class="load"><i style="width:75%"></i></div></td></tr>
+<tr><td class="day">4</td><td>أربعاء 21/10</td><td>اختبار ديناميكي: OTP bypass + auth flows + phone validation (تطبيق المستخدم)</td><td class="who">شروق محمد حمدان</td><td><div class="load"><i style="width:60%"></i></div></td></tr>
+<tr><td class="day">5</td><td>خميس 22/10</td><td>تزوير localStorage: رصيد/جلسة/باقات + توثيق screenshots</td><td class="who">عمرو إسماعيل عبد العزيز</td><td><div class="load"><i style="width:70%"></i></div></td></tr>
+<tr><td class="day">6</td><td>أحد 25/10</td><td>اختبار تطبيق التاجر: token forgery، IDOR بين المتاجر والفروع، login flows</td><td class="who">عمرو إسماعيل + محمد أحمد زهران</td><td><div class="load"><i style="width:85%"></i></div></td></tr>
+<tr><td class="day">7</td><td>اثنين 26/10</td><td>تعديل قاعدة بيانات الديمو (أسعار/استردادات) + استخراج أدلة localStorage dumps</td><td class="who">محمد أحمد زهران</td><td><div class="load"><i style="width:55%"></i></div></td></tr>
+<tr><td class="day">8</td><td>ثلاثاء 27/10</td><td>استكمال الثغرات المتوسطة/المنخفضة: SRI، rate-limiting، تخزين الصور، PII</td><td class="who">شروق حمدان + مصطفى رجب</td><td><div class="load"><i style="width:50%"></i></div></td></tr>
+<tr><td class="day">9</td><td>أربعاء 28/10</td><td>صياغة التقرير الكامل: findings + CVSS + أدلة screenshots + remediation roadmap</td><td class="who">محمد أحمد زهران</td><td><div class="load"><i style="width:90%"></i></div></td></tr>
+<tr><td class="day">10</td><td>خميس 29/10</td><td>مراجعة الفريق للتقرير، quality check على الأدلة، تسليم نهائي للعميل</td><td class="who">الفريق كله</td><td><div class="load"><i style="width:65%"></i></div></td></tr>
+</table>
+
+<h3 style="margin:28px 0 10px;color:#4ade80">التوزيع على المخطط (Gantt)</h3>
+<div class="gantt" id="gantt"></div>
+
+<div class="legend">
+<span><i class="dot" style="background:#166534"></i> أيام العمل</span>
+<span><i class="dot" style="background:#dc2626"></i> milestones</span>
+<span style="color:#64748b">أحمر = تسليم التقرير (Day 10)</span>
+</div>
+
+<div class="note">
+<b>ملاحظات:</b> الأسابيع نهاية الأسبوع (جمعة–سبت) خارج نطاق الجدول. توزيع الأحمال غير متساوٍ عمداً: عمرو إسماعيل ومحمد أحمد زهران عندهم أكبر عبء، ومصطفى رجب دوره إشرافي. مخرجات كل يوم تُحفظ في <code>pentest-demo/evidence/</code> والتقرير النهائي <code>PENTEST-REPORT.html</code>.
+</div>
+</div>
+
+<script>
+const members=['مصطفى رجب','شروق حمدان','فاروق شفيق','عمرو إسماعيل','أحمد زهران'];
+const colors=['#22c55e','#38bdf8','#a78bfa','#fb923c','#f472b6'];
+const days=['18/10\nأحد','19/10\nإثنين','20/10\nثلاثاء','21/10\nأربعاء','22/10\nخميس','25/10\nأحد','26/10\nإثنين','27/10\nثلاثاء','28/10\nأربعاء','29/10\nخميس'];
+// member -> days active (0-9)
+const plan={
+ 0:[0,7,9], 1:[0,3,7], 2:[1,2], 3:[2,4,5], 4:[5,6,8]
+};
+const g=document.getElementById('gantt');
+g.innerHTML='<div class="glabel"></div>'+days.map(d=>`<div class="ghead">${d.replace('\n','<br>')}</div>`).join('');
+members.forEach((m,i)=>{
+ g.innerHTML+=`<div class="glabel" style="color:${colors[i]}">${m}</div>`;
+ for(let d=0;d<10;d++){
+  const on=plan[i].includes(d);
+  const last=d===9&&i===5;
+  g.innerHTML+=`<div class="gcell ${on?'on':''}" ${on?`style="background:${colors[i]}22;color:${colors[i]};border:1px solid ${colors[i]}55"`:''}>${on?(last?'تسليم':'●'):''}</div>`;
+ }
+});
+</script>
+</body>
+</html>
