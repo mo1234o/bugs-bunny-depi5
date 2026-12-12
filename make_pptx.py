@@ -10,8 +10,8 @@ BLANK = prs.slide_layouts[6]
 
 BG = RGBColor(0x0A, 0x0E, 0x14)
 PANEL = RGBColor(0x11, 0x16, 0x1D)
-GREEN = RGBColor(0x22, 0xC5, 0x5E)
-TEAL = RGBColor(0x00, 0xA8, 0x84)
+GREEN = RGBColor(0xE0, 0x24, 0x24)
+TEAL = RGBColor(0xFF, 0x55, 0x55)
 WHITE = RGBColor(0xE6, 0xED, 0xF3)
 GRAY = RGBColor(0x8B, 0x94, 0x9E)
 RED = RGBColor(0xF8, 0x51, 0x49)
@@ -141,9 +141,9 @@ for i, t in enumerate(['PT-11  Plaintext passwords', 'PT-12  Storage DoS via bas
 # Slide 6 — Evidence: Auth & Wallet
 s = slide()
 txt(s, 0.7, 0.4, 12, 0.6, 'EVIDENCE — AUTH & WALLET', 28, GREEN, True)
-shots = [('01-user-login.png', 'Login'), ('02-user-otp-page.png', 'OTP Page'),
-         ('03-user-home-after-login.png', 'Post-Login'), ('04-user-balance-tampered.png', 'Balance Tampered'),
-         ('09-user-auth-bypass-no-otp.png', 'Auth Bypass')]
+shots = [('evidence/01-user-login.png', 'Login'), ('evidence/02-user-otp-page.png', 'OTP Page'),
+         ('evidence/03-user-home-after-login.png', 'Post-Login'), ('evidence/04-user-balance-tampered.png', 'Balance Tampered'),
+         ('evidence/09-user-auth-bypass-no-otp.png', 'Auth Bypass')]
 for i, (f, cap) in enumerate(shots):
     col, row = i % 3, i // 3
     x, y = 0.7 + col * 4.15, 1.4 + row * 2.75
@@ -157,8 +157,8 @@ for i, (f, cap) in enumerate(shots):
 # Slide 7 — Evidence: Merchant
 s = slide()
 txt(s, 0.7, 0.4, 12, 0.6, 'EVIDENCE — MERCHANT APP', 28, GREEN, True)
-shots = [('05-merchant-login.png', 'Merchant Login'), ('06-merchant-products-nakheel.png', 'Products DB'),
-         ('07-merchant-db-tampered.png', 'DB Tampered'), ('08-merchant-token-forgery-nile.png', 'Token Forgery ATO')]
+shots = [('evidence/05-merchant-login.png', 'Merchant Login'), ('evidence/06-merchant-products-nakheel.png', 'Products DB'),
+         ('evidence/07-merchant-db-tampered.png', 'DB Tampered'), ('evidence/08-merchant-token-forgery-nile.png', 'Token Forgery ATO')]
 for i, (f, cap) in enumerate(shots):
     col, row = i % 2, i // 2
     x, y = 0.7 + col * 6.15, 1.4 + row * 2.75
@@ -189,11 +189,11 @@ txt(s, 0.7, 6.2, 12, 0.4, 'Quick start:  PENTEST-TERMINAL.bat   or   node pentes
 # Slide 9 — Team
 s = slide()
 txt(s, 0.7, 0.4, 12, 0.6, 'ENGAGEMENT TEAM', 30, GREEN, True)
-members = [('Mostafa R. Algezawy', 'Engagement Lead / Red Team Lead', RGBColor(0x22, 0xC5, 0x5E)),
-           ('Shorouk Mohamed Hamdan', 'Mobile Security Analyst', RGBColor(0x38, 0xBD, 0xF8)),
-           ('Mohamed Farouk Ahmed Shafik', 'Application Security Analyst', RGBColor(0xA7, 0x8B, 0xFA)),
-           ('Amr Ismail Abdelazeem Ismail', 'Penetration Tester', RGBColor(0xFB, 0x92, 0x3C)),
-           ('Mohamed Ahmed Elsayed Zahran', 'QA / Exploit Validation + Report', RGBColor(0xF4, 0x72, 0xB6))]
+members = [('Mostafa R. Algezawy', 'Engagement Lead / Red Team Lead', RGBColor(0xE0, 0x24, 0x24)),
+           ('Shorouk Mohamed Hamdan', 'Mobile Security Analyst', RGBColor(0xFF, 0x8A, 0x80)),
+           ('Mohamed Farouk Ahmed Shafik', 'Application Security Analyst', RGBColor(0xFF, 0xB3, 0xAB)),
+           ('Amr Ismail Abdelazeem Ismail', 'Penetration Tester', RGBColor(0xEF, 0x53, 0x50)),
+           ('Mohamed Ahmed Elsayed Zahran', 'QA / Exploit Validation + Report', RGBColor(0xFF, 0xCC, 0xBC))]
 for i, (name, role, col) in enumerate(members):
     ci, ri = i % 3, i // 3
     x, y = 0.7 + ci * 4.15, 1.5 + ri * 2.5
@@ -227,5 +227,5 @@ txt(s, 0.8, 4.7, 11.7, 0.5, 'We find what others miss.', 20, WHITE, False, PP_AL
 txt(s, 0.8, 5.4, 11.7, 0.4, 'Bug Bounty Report SRT-2026-001  ·  Authorized Assessment', 14, GRAY, False, PP_ALIGN.CENTER)
 txt(s, 0.8, 6.3, 11.7, 0.4, 'github.com/mo1234o/depi-r5', 13, TEAL, False, PP_ALIGN.CENTER)
 
-prs.save('BugsBunny-Presentation.pptx')
+prs.save('BugsBunny-Presentation-v2.pptx')
 print('slides:', len(prs.slides._sldIdLst))
