@@ -377,8 +377,27 @@ findmap={
  'PT-17':('Password policy bypass','Mostafa R. Algezawy'),
 }
 sev2={'PT-01':'Critical','PT-02':'Critical','PT-03':'Critical','PT-04':'Critical','PT-05':'Critical','PT-06':'Critical','PT-07':'High','PT-08':'High','PT-09':'High','PT-10':'High','PT-11':'Medium','PT-12':'Medium','PT-13':'Medium','PT-14':'Medium','PT-15':'Low','PT-16':'Low','PT-17':'Medium'}
+cvssmap={
+ 'PT-01':'9.8 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H',
+ 'PT-02':'9.1 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N',
+ 'PT-03':'9.1 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N',
+ 'PT-04':'9.8 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H',
+ 'PT-05':'9.1 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N',
+ 'PT-06':'9.8 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H',
+ 'PT-07':'7.5 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N',
+ 'PT-08':'7.5 · CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N',
+ 'PT-09':'6.5 · CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N',
+ 'PT-10':'6.5 · CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N',
+ 'PT-11':'5.3 · CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N',
+ 'PT-12':'5.3 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L',
+ 'PT-13':'6.1 · CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N',
+ 'PT-14':'6.5 · CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N',
+ 'PT-15':'5.3 · CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L',
+ 'PT-16':'5.3 · CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N',
+ 'PT-17':'4.3 · CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N',
+}
 for pid,(name,owner) in findmap.items():
-    ws.append([pid,name,sev2[pid],'—',owner,'Confirmed'])
+    ws.append([pid,name,sev2[pid],cvssmap[pid],owner,'Confirmed'])
     row=ws.max_row
     for c in ws[row]: c.border=border; c.alignment=Alignment(vertical='top',wrap_text=True)
     ws.cell(row,3).fill=PatternFill('solid',fgColor=sev_fill.get(sev2[pid],'FFFFFF'))
