@@ -141,15 +141,38 @@ each finding is documented with cvss vector, cwe mapping, reproduction steps, an
 
 ---
 
+## evidence gallery
+
+real screenshots captured during exploitation — before & after states:
+
+<table>
+<tr>
+<td width="50%" align="center"><b>auth bypass — forged session</b><br><img src="evidence/09-user-auth-bypass-no-otp.png" width="220"/></td>
+<td width="50%" align="center"><b>wallet forgery — 750k egp</b><br><img src="evidence/30-after-balance-forge.png" width="220"/></td>
+</tr>
+<tr>
+<td width="50%" align="center"><b>cross-tenant ato — nile store</b><br><img src="evidence/36-after-ato-nile.png" width="220"/></td>
+<td width="50%" align="center"><b>client-side db tamper — 0.01 egp</b><br><img src="evidence/37-after-db-tamper-price.png" width="220"/></td>
+</tr>
+<tr>
+<td width="50%" align="center"><b>idor — foreign order visible</b><br><img src="evidence/32-after-idor-order.png" width="220"/></td>
+<td width="50%" align="center"><b>otp brute-force attempts</b><br><img src="evidence/35-after-otp-brute.png" width="220"/></td>
+</tr>
+</table>
+
+full archive (39 app screenshots + 48 api evidence shots + storage dumps) in [`evidence/`](evidence/).
+
+---
+
 ## evidence archive
 
 ```
 evidence/
-├── 01-user-login.png                  05-merchant-login.png
-├── 02-user-otp-page.png               06-merchant-products-nakheel.png
-├── 03-user-home-after-login.png       07-merchant-db-tampered.png
-├── 04-user-balance-tampered.png       08-merchant-token-forgery-nile.png
-└── 09-user-auth-bypass-no-otp.png
+├── 01–09   baseline flow          login → otp → home → tampered wallet → merchant → forged token
+├── 10–19   extended coverage      wallet card · orders · qr redeem · profile · courier · otp brute
+├── 20–29   merchant suite         forgot pw · dashboard · scan qr · history · branches · product form
+├── 30–39   after-exploit results  balance forge · neg qty · idor order · pii · ato · db tamper · weak pw
+├── api/    api evidence           24 findings × before/after postman-style request/response shots
 ├── user-app-localstorage-dump.json
 └── merchant-localstorage-dump.json
 ```
