@@ -37,10 +37,11 @@ img.paste(bot, (0, 0), mask)
 d = ImageDraw.Draw(img)
 
 # ---------- header ----------
-# DEPI wordmark block
-d.rounded_rectangle([60, 55, 60 + 340, 55 + 120], radius=18, fill=DEEP)
-d.text((85, 72), 'DEPI', font=F_DEPI, fill='#FFFFFF')
-d.text((85, 132), 'Digital Egypt Pioneers Initiative', font=F_SMALL, fill='#BFD0EE')
+# DEPI logo (official artwork) + wordmark
+logo = Image.open('depi-logo.png').convert('RGBA').resize((120, 120), Image.LANCZOS)
+img.paste(logo, (60, 45), logo)
+d.text((200, 68), 'DEPI', font=F_DEPI, fill=DEEP)
+d.text((200, 138), 'Digital Egypt Pioneers Initiative', font=F_SMALL, fill=MUTE)
 
 # track tag
 d.rounded_rectangle([430, 78, 760, 118], radius=20, outline=CYAN, width=3)
