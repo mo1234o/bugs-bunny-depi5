@@ -225,7 +225,7 @@ img(s, 'team-logo.png', 5.42, 1.3, 2.5, 2.5)
 txt(s, 0.8, 3.9, 11.7, 0.7, 'BUGS BUNNY TEAM', 40, GREEN, True, PP_ALIGN.CENTER)
 txt(s, 0.8, 4.7, 11.7, 0.5, 'We find what others miss.', 20, WHITE, False, PP_ALIGN.CENTER)
 txt(s, 0.8, 5.4, 11.7, 0.4, 'Bug Bounty Report SRT-2026-001  ·  Authorized Assessment', 14, GRAY, False, PP_ALIGN.CENTER)
-txt(s, 0.8, 6.3, 11.7, 0.4, 'github.com/mo1234o/depi-r5', 13, TEAL, False, PP_ALIGN.CENTER)
+txt(s, 0.8, 6.3, 11.7, 0.4, 'github.com/mo1234o/bugs-bunny-depi5', 13, TEAL, False, PP_ALIGN.CENTER)
 
 prs.save('BugsBunny-Presentation-v2.pptx')
 print('slides:', len(prs.slides._sldIdLst))

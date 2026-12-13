@@ -159,7 +159,7 @@ delivs = ['SALLA-PENTEST-REPORT.html + DOCX v1.2',
           'evidence/ — 9 screenshots + 2 dumps',
           'pentest.js · verify.js · PENTEST-TERMINAL.bat',
           'TEAM-CHAT.html · WORKPLAN · TEAM.html',
-          'Private repo — github.com/mo1234o/depi-r5']
+          'github.com/mo1234o/bugs-bunny-depi5']
 ty = BY + 80
 for t in delivs:
     d.text((90, ty), '>', font=F_BODY, fill=RED)
@@ -182,7 +182,7 @@ for t in outcomes:
 # ---------- footer ----------
 d.line([56, 1330, 2504, 1330], fill=LINE, width=1)
 d.text((56, 1352), 'Bugs Bunny Team  ·  Penetration Testing Team  ·  Bug Bounty Report SRT-2026-001', font=F_SMALL, fill=DIM)
-d.text((2504, 1352), 'github.com/mo1234o/depi-r5', font=F_SMALL, fill=CYAN, anchor='ra')
+d.text((2504, 1352), 'github.com/mo1234o/bugs-bunny-depi5', font=F_SMALL, fill=CYAN, anchor='ra')
 
 img.save('DEPI-Slide.png')
 print('saved DEPI-Slide.png')
