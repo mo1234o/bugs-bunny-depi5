@@ -280,6 +280,7 @@ ws.auto_filter.ref = f'A2:L{ws.max_row}'
 
 from js_rich import js_rich
 from js_snippets import JS_SNIP
+from case_gen import case_js
 MEMBER_JS={o:[n for n,l,p,lc in SCRIPTS[o] if l=='JavaScript'] for o in SCRIPTS}
 
 # Member sheets
@@ -303,7 +304,7 @@ for owner in OWNERS:
         evid = f'evidence/{i:02d}-{mod[:3].lower()}.png' if result == 'VULNERABLE' else '—'
         status='Pass' if result=='PASS' else ('Fail' if result=='VULNERABLE' else 'Skipped')
         mjs=MEMBER_JS.get(owner) or ['manual_check.js']
-        ws.append([f'TC-{i:03d}', mod.lower(), cat.lower(), title.lower(), PRE.get(mod,'prerequisites met').lower(), msteps(mod,title,i).lower(), TDATA.get(mod,'n/a').lower(), expected.lower(), actual.lower(), result, sev, (pt or '—'), status.lower(), evid.lower(), mjs[(i-1)%len(mjs)], js_rich(JS_SNIP.get(mod,'// manual verification — no dedicated script'), mjs[(i-1)%len(mjs)])])
+        ws.append([f'TC-{i:03d}', mod.lower(), cat.lower(), title.lower(), PRE.get(mod,'prerequisites met').lower(), msteps(mod,title,i).lower(), TDATA.get(mod,'n/a').lower(), expected.lower(), actual.lower(), result, sev, (pt or '—'), status.lower(), evid.lower(), mjs[(i-1)%len(mjs)], js_rich(case_js(t,i), mjs[(i-1)%len(mjs)])])
         style_row(ws, ws.max_row, sev_col=10, res_col=11)
         cc=ws.cell(ws.max_row,16)
         cc.fill=PatternFill('solid',fgColor='FF1E1E1E')

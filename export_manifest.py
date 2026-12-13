@@ -15,7 +15,7 @@ for i, t in enumerate(G.TC, 1):
         continue
     mjs = G.MEMBER_JS.get(owner) or ['manual_check.js']
     fname = mjs[(i - 1) % len(mjs)]
-    code = G.JS_SNIP.get(mod, '// manual verification — no dedicated script')
+    code = G.case_js(t, i)
     key = hashlib.md5((fname + '|' + code).encode()).hexdigest()[:10]
     cells.append({'sheet': SHEET[owner], 'tcid': f'TC-{i:03d}', 'key': key})
     renders[key] = {'key': key, 'fname': fname, 'code': code}
