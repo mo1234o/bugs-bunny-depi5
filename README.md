@@ -1,62 +1,62 @@
 <div align="center">
 
-<img src="team-logo.png" width="120" alt="Bugs Bunny Team"/>
+<img src="team-logo.png" width="120" alt="bugs bunny team"/>
 
-# Bugs Bunny Team
+# bugs bunny team
 
-### Authorized Penetration Testing & Bug Bounty Engagement
+### authorized penetration testing & bug bounty engagement
 
-**Salla Recycling Platform — Mobile Web Applications**
+**salla recycling platform — mobile web applications**
 
-[![Report](https://img.shields.io/badge/Report-SRT--2026--001-blue)]()
-[![Findings](https://img.shields.io/badge/Findings-17-red)]()
-[![Critical](https://img.shields.io/badge/Critical-6-critical)]()
-[![Status](https://img.shields.io/badge/Status-Delivered-success)]()
+[![report](https://img.shields.io/badge/report-srt--2026--001-blue)]()
+[![findings](https://img.shields.io/badge/findings-17-red)]()
+[![critical](https://img.shields.io/badge/critical-6-critical)]()
+[![status](https://img.shields.io/badge/status-delivered-success)]()
 
-*Engagement window: 18–29 October 2026 · Classification: Bug Bounty Submission*
+*engagement window: 18–29 october 2026 · classification: bug bounty submission*
 
 </div>
 
 ---
 
-## Overview
+## overview
 
-This repository documents a complete, authorized security assessment of two client-facing applications in the Salla recycling platform ecosystem:
+this repository documents a complete, authorized security assessment of two client-facing applications in the salla recycling platform ecosystem:
 
-| Target | File | Description |
+| target | file | description |
 |---|---|---|
-| Customer / Courier App | `salla-app.html` | Arabic-first (RTL) mobile-web build, ~127 KB single-file |
-| Merchant App | `salla-merchant-app.html` | Merchant dashboard build, ~104 KB single-file |
+| customer / courier app | `salla-app.html` | arabic-first (rtl) mobile-web build, ~127 kb single-file |
+| merchant app | `salla-merchant-app.html` | merchant dashboard build, ~104 kb single-file |
 
-All testing was conducted against **local, isolated copies** provided by the program owner. No production infrastructure was accessed.
+all testing was conducted against **local, isolated copies** provided by the program owner. no production infrastructure was accessed.
 
-### Headline Metrics
+### headline metrics
 
-| Severity | Count |
+| severity | count |
 |---|---|
-| 🔴 Critical | **6** |
-| 🟠 High | **3** |
-| 🟡 Medium | **7** |
-| ⚪ Low | **1** |
-| **Total** | **17** |
+| 🔴 critical | **6** |
+| 🟠 high | **3** |
+| 🟡 medium | **7** |
+| ⚪ low | **1** |
+| **total** | **17** |
 
-> **Bottom line:** the applications implement authentication, session management, wallet operations, and business logic entirely on the client. Every trust boundary assumed by the design is attacker-controlled, resulting in direct paths to account takeover and financial fraud.
+> **bottom line:** the applications implement authentication, session management, wallet operations, and business logic entirely on the client. every trust boundary assumed by the design is attacker-controlled, resulting in direct paths to account takeover and financial fraud.
 
 ---
 
-## Engagement Team
+## engagement team
 
-| Name | Role | Focus Area |
+| name | role | focus area |
 |---|---|---|
-| **Mostafa R. Algezawy** | Engagement Lead / Red Team Lead | Scope, rules of engagement, oversight, sign-off |
-| **Shorouk Mohamed Hamdan** | Mobile Security Analyst | MASVS-STORAGE / MASVS-AUTH, OTP & session flows |
-| **Mohamed Farouk Ahmed Shafik** | Application Security Analyst | Static code review, authZ logic, threat modeling |
-| **Amr Ismail Abdelazeem Ismail** | Penetration Tester | Dynamic exploitation, token forgery, PoC development |
-| **Mohamed Ahmed Elsayed Zahran** | QA / Exploit Validation + Report | Independent reproduction, evidence integrity, reporting |
+| **mostafa r. algezawy** | engagement lead / red team lead | scope, rules of engagement, oversight, sign-off |
+| **shorouk mohamed hamdan** | mobile security analyst | masvs-storage / masvs-auth, otp & session flows |
+| **mohamed farouk ahmed shafik** | application security analyst | static code review, authz logic, threat modeling |
+| **amr ismail abdelazeem ismail** | penetration tester | dynamic exploitation, token forgery, poc development |
+| **mohamed ahmed elsayed zahran** | qa / exploit validation + report | independent reproduction, evidence integrity, reporting |
 
 ---
 
-## Repository Layout
+## repository layout
 
 ```
 ├── README.md                  ← you are here
@@ -81,17 +81,17 @@ All testing was conducted against **local, isolated copies** provided by the pro
 
 ---
 
-## Quick Start
+## quick start
 
-### Prerequisites
+### prerequisites
 
-- Windows 10/11
-- Node.js ≥ 18
-- Google Chrome **or** Microsoft Edge (preinstalled on Windows)
+- windows 10/11
+- node.js ≥ 18
+- google chrome **or** microsoft edge (preinstalled on windows)
 
-Dependencies are vendored — **no `npm install` required**.
+dependencies are vendored — **no `npm install` required**.
 
-### Run the Assessment
+### run the assessment
 
 ```bat
 PENTEST-TERMINAL.bat          :: interactive menu (1–6)
@@ -102,9 +102,9 @@ node pentest.js merchant      :: tokens · IDOR · DB tampering
 node verify.js                :: re-verify exploit primitives
 ```
 
-The runner binds a local HTTP server on a random port, launches a headless browser instance, executes each attack module sequentially, and writes timestamped evidence into `evidence/`.
+the runner binds a local http server on a random port, launches a headless browser instance, executes each attack module sequentially, and writes timestamped evidence into `evidence/`.
 
-### Utility Commands
+### utility commands
 
 ```bat
 node banner.js                :: random banner + tip
@@ -115,33 +115,33 @@ python bugsbunny_banner.py    :: Python equivalent
 
 ---
 
-## Findings Matrix
+## findings matrix
 
-| ID | Finding | Severity | Discovery | Remediation |
+| id | finding | severity | discovery | remediation |
 |---|---|---|---|---|
-| PT-01 | Complete Authentication Bypass — Hardcoded OTP Backdoor | 🔴 Critical | Static auth-flow review + dynamic OTP submission | Server-generated OTP, short TTL, attempt throttling |
-| PT-02 | Session Forgery — Full Account Access Without Credentials | 🔴 Critical | Pre-load state injection (`logged:true`) | Server-issued signed sessions with rotation |
-| PT-03 | Unlimited Wallet Forgery — Direct Financial Theft | 🔴 Critical | `avail/reserved/pending` key modification | Server-authoritative ledger |
-| PT-04 | Cross-Tenant Account Takeover via Predictable Tokens | 🔴 Critical | Forged `demo:a-st2` in fresh browser context | CSPRNG tokens + server-side validation |
-| PT-05 | Full Backend Database Exposed — Plaintext Credentials & Pricing | 🔴 Critical | `localStorage` dump (accounts, plaintext passwords, products) | Zero-trust data layer; secrets never reach client |
-| PT-06 | Default Credentials — Pre-Auth Account Compromise at Scale | 🔴 Critical | Credential enumeration (`nakheel/12345678`) | Forced rotation, Argon2id hashing, no defaults |
-| PT-07 | All Business Rules Client-Side — Enforcement Fully Bypassable | 🟠 High | Static review — all decisions in JS | Re-implement enforcement server-side |
-| PT-08 | Settlement Fraud — Self-Declared Wallet Credits | 🟠 High | `declared` field abuse | Server-verified settlement, caps, review queue |
-| PT-09 | Session Token Theft — Bearer Credentials in Client Storage | 🟠 High | Storage inspection | `HttpOnly` + `Secure` + `SameSite` cookies |
-| PT-10 | Insecure Direct Object Reference — Cross-Account Data Access | 🟠 High | Cross-account token & object reuse | Per-request server authorization |
-| PT-11 | Cleartext Password Storage — Credential Harvest at Scale | 🟡 Medium | Storage dump — cleartext credentials | Server-side hashing only |
-| PT-12 | Storage Exhaustion DoS via Unbounded Media Uploads | 🟡 Medium | Quota exhaustion test | Object storage + signed URLs + size limits |
-| PT-13 | Supply-Chain XSS — Unsigned Third-Party Scripts | 🟡 Medium | CDN tag review | `integrity` + `crossorigin` attributes |
-| PT-14 | Redemption Code Replay — Double-Spend Fraud | 🟡 Medium | Pattern analysis | CSPRNG codes, single-use, expiry |
-| PT-15 | Unlimited OTP Brute-Force — Zero Rate Limiting | ⚪ Low | OTP endpoint fuzzing | Rate limits, backoff, lockout policy |
-| PT-16 | Unencrypted PII at Rest — Mass Data Exposure | 🟡 Medium | Storage dump PII review | Data minimization + encryption at rest |
-| PT-17 | Password Policy Bypass — Client-Side Enforcement Only | 🟡 Medium | Policy bypass test | Server-side policy enforcement |
+| PT-01 | complete authentication bypass — hardcoded otp backdoor | 🔴 critical | static auth-flow review + dynamic otp submission | server-generated otp, short ttl, attempt throttling |
+| PT-02 | session forgery — full account access without credentials | 🔴 critical | pre-load state injection (`logged:true`) | server-issued signed sessions with rotation |
+| PT-03 | unlimited wallet forgery — direct financial theft | 🔴 critical | `avail/reserved/pending` key modification | server-authoritative ledger |
+| PT-04 | cross-tenant account takeover via predictable tokens | 🔴 critical | forged `demo:a-st2` in fresh browser context | csprng tokens + server-side validation |
+| PT-05 | full backend database exposed — plaintext credentials & pricing | 🔴 critical | `localStorage` dump (accounts, plaintext passwords, products) | zero-trust data layer; secrets never reach client |
+| PT-06 | default credentials — pre-auth account compromise at scale | 🔴 critical | credential enumeration (`nakheel/12345678`) | forced rotation, argon2id hashing, no defaults |
+| PT-07 | all business rules client-side — enforcement fully bypassable | 🟠 high | static review — all decisions in js | re-implement enforcement server-side |
+| PT-08 | settlement fraud — self-declared wallet credits | 🟠 high | `declared` field abuse | server-verified settlement, caps, review queue |
+| PT-09 | session token theft — bearer credentials in client storage | 🟠 high | storage inspection | `HttpOnly` + `Secure` + `SameSite` cookies |
+| PT-10 | insecure direct object reference — cross-account data access | 🟠 high | cross-account token & object reuse | per-request server authorization |
+| PT-11 | cleartext password storage — credential harvest at scale | 🟡 medium | storage dump — cleartext credentials | server-side hashing only |
+| PT-12 | storage exhaustion dos via unbounded media uploads | 🟡 medium | quota exhaustion test | object storage + signed urls + size limits |
+| PT-13 | supply-chain xss — unsigned third-party scripts | 🟡 medium | cdn tag review | `integrity` + `crossorigin` attributes |
+| PT-14 | redemption code replay — double-spend fraud | 🟡 medium | pattern analysis | csprng codes, single-use, expiry |
+| PT-15 | unlimited otp brute-force — zero rate limiting | ⚪ low | otp endpoint fuzzing | rate limits, backoff, lockout policy |
+| PT-16 | unencrypted pii at rest — mass data exposure | 🟡 medium | storage dump pii review | data minimization + encryption at rest |
+| PT-17 | password policy bypass — client-side enforcement only | 🟡 medium | policy bypass test | server-side policy enforcement |
 
-Each finding is documented with CVSS vector, CWE mapping, reproduction steps, and screenshot evidence in `SALLA-PENTEST-REPORT.html`.
+each finding is documented with cvss vector, cwe mapping, reproduction steps, and screenshot evidence in `SALLA-PENTEST-REPORT.html`.
 
 ---
 
-## Evidence Archive
+## evidence archive
 
 ```
 evidence/
@@ -156,25 +156,25 @@ evidence/
 
 ---
 
-## Methodology
+## methodology
 
-1. **Reconnaissance** — target profiling, architecture inference from single-file builds
-2. **Static analysis** — full manual review of embedded JavaScript, storage schema, and auth flows
-3. **Threat modeling** — trust-boundary mapping across both applications
-4. **Dynamic exploitation** — scripted attacks via Puppeteer-driven Chrome/Edge
-5. **Validation** — independent reproduction of every finding by QA
-6. **Reporting** — CVSS/CWE scoring, remediation mapping, evidence packaging
+1. **reconnaissance** — target profiling, architecture inference from single-file builds
+2. **static analysis** — full manual review of embedded javascript, storage schema, and auth flows
+3. **threat modeling** — trust-boundary mapping across both applications
+4. **dynamic exploitation** — scripted attacks via puppeteer-driven chrome/edge
+5. **validation** — independent reproduction of every finding by qa
+6. **reporting** — cvss/cwe scoring, remediation mapping, evidence packaging
 
-Frameworks: **OWASP MASVS / MSTG**, OWASP Testing Guide, PTES-aligned workflow.
+frameworks: **owasp masvs / mstg**, owasp testing guide, ptes-aligned workflow.
 
 ---
 
-## Responsible Disclosure
+## responsible disclosure
 
-This assessment was **authorized** under the program's bug bounty terms. Testing was confined to provided local copies. All findings were reported through coordinated disclosure. No real user data was accessed, modified, or exfiltrated.
+this assessment was **authorized** under the program's bug bounty terms. testing was confined to provided local copies. all findings were reported through coordinated disclosure. no real user data was accessed, modified, or exfiltrated.
 
 <div align="center">
 
-*Bugs Bunny Team — we find what others miss.*
+*bugs bunny team — we find what others miss.*
 
 </div>

@@ -1,119 +1,119 @@
-# Bugs Bunny Team — Salla Bug Bounty Engagement
+# bugs bunny team — salla bug bounty engagement
 
-**Report ID:** `SRT-2026-001` · **Version:** 1.2 · **Classification:** Bug Bounty Submission
-**Engagement Window:** 18 – 29 October 2026 (10 working days)
-**Status:** ✅ Delivered
+**report id:** `SRT-2026-001` · **version:** 1.2 · **classification:** bug bounty submission
+**engagement window:** 18 – 29 october 2026 (10 working days)
+**status:** ✅ delivered
 
 <div align="center">
 
-![Salla Logo](salla-logo.png) &nbsp;&nbsp;&nbsp; × &nbsp;&nbsp;&nbsp; ![Bugs Bunny Team](team-logo.png)
+![salla logo](salla-logo.png) &nbsp;&nbsp;&nbsp; × &nbsp;&nbsp;&nbsp; ![bugs bunny team](team-logo.png)
 
-**Bugs Bunny Team × Salla Platform**
+**bugs bunny team × salla platform**
 
 </div>
 
 ---
 
-## 1. Engagement Overview
+## 1. engagement overview
 
-Bugs Bunny Team was engaged to perform an authorized penetration test and bug bounty assessment of the Salla recycling platform's two client-facing applications:
+bugs bunny team was engaged to perform an authorized penetration test and bug bounty assessment of the salla recycling platform's two client-facing applications:
 
-| Application | File | Stack | Size |
+| application | file | stack | size |
 |---|---|---|---|
-| **Customer / Courier App** | `salla-app.html` | Arabic-first RTL mobile-web, single-file HTML | ~127 KB |
-| **Merchant App** | `salla-merchant-app.html` | Merchant dashboard, single-file HTML | ~104 KB |
+| **customer / courier app** | `salla-app.html` | arabic-first rtl mobile-web, single-file html | ~127 kb |
+| **merchant app** | `salla-merchant-app.html` | merchant dashboard, single-file html | ~104 kb |
 
-Both applications are self-contained HTML builds designed for embedded/mobile-webview deployment. All logic — authentication, session management, wallet operations, business rules — executes **entirely on the client**.
+both applications are self-contained html builds designed for embedded/mobile-webview deployment. all logic — authentication, session management, wallet operations, business rules — executes **entirely on the client**.
 
-### Headline Result
+### headline result
 
-> **17 vulnerabilities identified — 6 Critical, 3 High, 7 Medium, 1 Low.**
-> Multiple findings chain into direct financial fraud and cross-tenant account takeover.
+> **17 vulnerabilities identified — 6 critical, 3 high, 7 medium, 1 low.**
+> multiple findings chain into direct financial fraud and cross-tenant account takeover.
 
 ---
 
-## 2. The Team (5 Members)
+## 2. the team (5 members)
 
-| # | Member | Role | Key Contribution |
+| # | member | role | key contribution |
 |---|---|---|---|
-| 1 | **Mostafa R. Algezawy** | Engagement Lead / Red Team Lead | Scope & rules of engagement, test plan, daily oversight, final sign-off |
-| 2 | **Shorouk Mohamed Hamdan** | Mobile Security Analyst | MASVS-STORAGE/AUTH analysis — found hardcoded OTP (PT-01) and forgeable session (PT-02) |
-| 3 | **Mohamed Farouk Ahmed Shafik** | Application Security Analyst | Full static review of both apps — mapped client-side DB, predictable tokens |
-| 4 | **Amr Ismail Abdelazeem Ismail** | Penetration Tester | Dynamic exploitation — token forgery (PT-04), wallet tamper to 750,000 EGP (PT-03), all critical PoCs |
-| 5 | **Mohamed Ahmed Elsayed Zahran** | QA / Exploit Validation + Report | Independent reproduction of all 17 findings, evidence integrity, report authorship |
+| 1 | **mostafa r. algezawy** | engagement lead / red team lead | scope & rules of engagement, test plan, daily oversight, final sign-off |
+| 2 | **shorouk mohamed hamdan** | mobile security analyst | masvs-storage/auth analysis — found hardcoded otp (PT-01) and forgeable session (PT-02) |
+| 3 | **mohamed farouk ahmed shafik** | application security analyst | full static review of both apps — mapped client-side db, predictable tokens |
+| 4 | **amr ismail abdelazeem ismail** | penetration tester | dynamic exploitation — token forgery (PT-04), wallet tamper to 750,000 egp (PT-03), all critical pocs |
+| 5 | **mohamed ahmed elsayed zahran** | qa / exploit validation + report | independent reproduction of all 17 findings, evidence integrity, report authorship |
 
 ---
 
-## 3. Work Performed (10-Day Plan)
+## 3. work performed (10-day plan)
 
-| Day | Date | Activity | Owner |
+| day | date | activity | owner |
 |---|---|---|---|
-| 1 | Sun 18/10 | Kickoff: scope, isolated environment, task split | Mostafa + Shorouk |
-| 2 | Mon 19/10 | Recon + full static review — customer app | Farouk |
-| 3 | Tue 20/10 | Static review — merchant app + threat model | Farouk + Amr |
-| 4 | Wed 21/10 | Dynamic: OTP bypass, auth flows, phone validation | Shorouk |
-| 5 | Thu 22/10 | localStorage tampering: balance, session, packages | Amr |
-| 6 | Sun 25/10 | Merchant app: token forgery, IDOR, login flows | Amr + Zahran |
-| 7 | Mon 26/10 | Demo DB tampering + localStorage evidence dumps | Zahran |
-| 8 | Tue 27/10 | Medium/low findings: SRI, rate-limiting, media, PII | Shorouk + Mostafa |
-| 9 | Wed 28/10 | Full report: findings, CVSS, evidence, remediation | Zahran |
-| 10 | Thu 29/10 | Team review, evidence QA, final delivery | Whole team |
+| 1 | sun 18/10 | kickoff: scope, isolated environment, task split | mostafa + shorouk |
+| 2 | mon 19/10 | recon + full static review — customer app | farouk |
+| 3 | tue 20/10 | static review — merchant app + threat model | farouk + amr |
+| 4 | wed 21/10 | dynamic: otp bypass, auth flows, phone validation | shorouk |
+| 5 | thu 22/10 | localstorage tampering: balance, session, packages | amr |
+| 6 | sun 25/10 | merchant app: token forgery, idor, login flows | amr + zahran |
+| 7 | mon 26/10 | demo db tampering + localstorage evidence dumps | zahran |
+| 8 | tue 27/10 | medium/low findings: sri, rate-limiting, media, pii | shorouk + mostafa |
+| 9 | wed 28/10 | full report: findings, cvss, evidence, remediation | zahran |
+| 10 | thu 29/10 | team review, evidence qa, final delivery | whole team |
 
 ---
 
-## 4. The Report
+## 4. the report
 
-The final deliverable is a professional bug bounty report (`SALLA-PENTEST-REPORT.html` + Word edition v1.2) containing:
+the final deliverable is a professional bug bounty report (`SALLA-PENTEST-REPORT.html` + word edition v1.2) containing:
 
-- **Cover page** — Bugs Bunny Team branding, report ID `SRT-2026-001`, bug bounty classification
-- **Document control** — revision history, distribution, engagement team roster
-- **Executive summary** — headline metrics and business impact
-- **Scope & rules of engagement** — in-scope targets, exclusions, testing constraints
-- **Methodology** — OWASP MASVS/MSTG, PTES-aligned workflow
-- **17 detailed findings** — each with description, CVSS vector, CWE mapping, reproduction steps, and screenshot evidence
-- **Remediation roadmap** — prioritized P0/P1/P2 recommendations mapped to sprint planning
-- **Appendix C** — Jira-style task tracker (16 tickets, BB-101 → BB-116)
+- **cover page** — bugs bunny team branding, report id `SRT-2026-001`, bug bounty classification
+- **document control** — revision history, distribution, engagement team roster
+- **executive summary** — headline metrics and business impact
+- **scope & rules of engagement** — in-scope targets, exclusions, testing constraints
+- **methodology** — owasp masvs/mstg, ptes-aligned workflow
+- **17 detailed findings** — each with description, cvss vector, cwe mapping, reproduction steps, and screenshot evidence
+- **remediation roadmap** — prioritized p0/p1/p2 recommendations mapped to sprint planning
+- **appendix c** — jira-style task tracker (16 tickets, bb-101 → bb-116)
 
 ---
 
-## 5. Findings Summary (17 Total)
+## 5. findings summary (17 total)
 
-| ID | Finding | Severity |
+| id | finding | severity |
 |---|---|---|
-| PT-01 | Complete Authentication Bypass — Hardcoded OTP Backdoor | 🔴 Critical |
-| PT-02 | Session Forgery — Full Account Access Without Credentials | 🔴 Critical |
-| PT-03 | Unlimited Wallet Forgery — Direct Financial Theft | 🔴 Critical |
-| PT-04 | Cross-Tenant Account Takeover via Predictable Tokens | 🔴 Critical |
-| PT-05 | Full Backend Database Exposed — Plaintext Credentials & Pricing | 🔴 Critical |
-| PT-06 | Default Credentials — Pre-Auth Account Compromise at Scale | 🔴 Critical |
-| PT-07 | All Business Rules Client-Side — Enforcement Fully Bypassable | 🟠 High |
-| PT-08 | Settlement Fraud — Self-Declared Wallet Credits | 🟠 High |
-| PT-09 | Session Token Theft — Bearer Credentials in Client Storage | 🟠 High |
-| PT-10 | Insecure Direct Object Reference — Cross-Account Data Access | 🟠 High |
-| PT-11 | Cleartext Password Storage — Credential Harvest at Scale | 🟡 Medium |
-| PT-12 | Storage Exhaustion DoS via Unbounded Media Uploads | 🟡 Medium |
-| PT-13 | Supply-Chain XSS — Unsigned Third-Party Scripts | 🟡 Medium |
-| PT-14 | Redemption Code Replay — Double-Spend Fraud | 🟡 Medium |
-| PT-15 | Unlimited OTP Brute-Force — Zero Rate Limiting | ⚪ Low |
-| PT-16 | Unencrypted PII at Rest — Mass Data Exposure | 🟡 Medium |
-| PT-17 | Password Policy Bypass — Client-Side Enforcement Only | 🟡 Medium |
+| PT-01 | complete authentication bypass — hardcoded otp backdoor | 🔴 critical |
+| PT-02 | session forgery — full account access without credentials | 🔴 critical |
+| PT-03 | unlimited wallet forgery — direct financial theft | 🔴 critical |
+| PT-04 | cross-tenant account takeover via predictable tokens | 🔴 critical |
+| PT-05 | full backend database exposed — plaintext credentials & pricing | 🔴 critical |
+| PT-06 | default credentials — pre-auth account compromise at scale | 🔴 critical |
+| PT-07 | all business rules client-side — enforcement fully bypassable | 🟠 high |
+| PT-08 | settlement fraud — self-declared wallet credits | 🟠 high |
+| PT-09 | session token theft — bearer credentials in client storage | 🟠 high |
+| PT-10 | insecure direct object reference — cross-account data access | 🟠 high |
+| PT-11 | cleartext password storage — credential harvest at scale | 🟡 medium |
+| PT-12 | storage exhaustion dos via unbounded media uploads | 🟡 medium |
+| PT-13 | supply-chain xss — unsigned third-party scripts | 🟡 medium |
+| PT-14 | redemption code replay — double-spend fraud | 🟡 medium |
+| PT-15 | unlimited otp brute-force — zero rate limiting | ⚪ low |
+| PT-16 | unencrypted pii at rest — mass data exposure | 🟡 medium |
+| PT-17 | password policy bypass — client-side enforcement only | 🟡 medium |
 
-*(Note: severity counts per report — 6 Critical / 4 High / 4 Medium / 3 Low in the detailed matrix; grouped summary above uses the executive table.)*
+*(note: severity counts per report — 6 critical / 4 high / 4 medium / 3 low in the detailed matrix; grouped summary above uses the executive table.)*
 
 ---
 
-## 6. Tooling & Scripts
+## 6. tooling & scripts
 
-| File | Purpose |
+| file | purpose |
 |---|---|
-| `pentest.js` | Automated exploitation suite — Puppeteer + Chrome/Edge, built-in HTTP server, executes all attack modules and captures evidence |
-| `verify.js` | Regression verification of exploit primitives |
-| `PENTEST-TERMINAL.bat` | Interactive Windows terminal — menu-driven test runner |
-| `banner.js` | Node.js banner engine — 5 ASCII variants + random tips |
-| `bugsbunny_banner.py` | Python banner equivalent |
-| `salla-app.html` / `salla-merchant-app.html` | In-scope target copies |
+| `pentest.js` | automated exploitation suite — puppeteer + chrome/edge, built-in http server, executes all attack modules and captures evidence |
+| `verify.js` | regression verification of exploit primitives |
+| `PENTEST-TERMINAL.bat` | interactive windows terminal — menu-driven test runner |
+| `banner.js` | node.js banner engine — 5 ascii variants + random tips |
+| `bugsbunny_banner.py` | python banner equivalent |
+| `salla-app.html` / `salla-merchant-app.html` | in-scope target copies |
 
-### Quick Start
+### quick start
 
 ```bat
 PENTEST-TERMINAL.bat            :: interactive menu
@@ -122,13 +122,13 @@ node pentest.js customer        :: customer app tests
 node pentest.js merchant        :: merchant app tests
 ```
 
-Requires: Windows + Node.js + Chrome/Edge. Dependencies vendored in `node_modules/`.
+requires: windows + node.js + chrome/edge. dependencies vendored in `node_modules/`.
 
 ---
 
-## 7. Evidence
+## 7. evidence
 
-`evidence/` — 9 timestamped screenshots + 2 localStorage dumps:
+`evidence/` — 9 timestamped screenshots + 2 localstorage dumps:
 
 ```
 01-user-login.png                  05-merchant-login.png
@@ -141,29 +141,29 @@ Requires: Windows + Node.js + Chrome/Edge. Dependencies vendored in `node_module
 
 ---
 
-## 8. Repository Contents
+## 8. repository contents
 
-| File | Description |
+| file | description |
 |---|---|
-| `SALLA-PENTEST-REPORT.html` | Full technical report (primary deliverable) |
-| `PENTEST-REPORT.html` | Arabic report edition |
-| `TEAM-CHAT.html` | WhatsApp-style engagement chat archive (~130 messages) |
-| `TEAM.html` | Team roster page |
+| `SALLA-PENTEST-REPORT.html` | full technical report (primary deliverable) |
+| `PENTEST-REPORT.html` | arabic report edition |
+| `TEAM-CHAT.html` | whatsapp-style engagement chat archive (~130 messages) |
+| `TEAM.html` | team roster page |
 | `WORKPLAN.html` / `WORKPLAN.md` | 10-day engagement plan + gantt |
-| `README.md` | GitHub-facing professional documentation |
-| `team-logo.png` | Bugs Bunny Team logo |
-| `salla-logo.png` | Salla platform logo (extracted from target) |
+| `README.md` | github-facing professional documentation |
+| `team-logo.png` | bugs bunny team logo |
+| `salla-logo.png` | salla platform logo (extracted from target) |
 
 ---
 
-## 9. Responsible Disclosure
+## 9. responsible disclosure
 
-This engagement was **fully authorized** under the program's bug bounty terms. All testing targeted local, isolated copies of the applications provided by the owner. No production systems, real user data, or third-party infrastructure was accessed or modified.
+this engagement was **fully authorized** under the program's bug bounty terms. all testing targeted local, isolated copies of the applications provided by the owner. no production systems, real user data, or third-party infrastructure was accessed or modified.
 
 <div align="center">
 
-**Bugs Bunny Team** — *We find what others miss.*
+**bugs bunny team** — *we find what others miss.*
 
-![Bugs Bunny Team](team-logo.png)
+![bugs bunny team](team-logo.png)
 
 </div>
