@@ -303,12 +303,19 @@ for owner in OWNERS:
         evid = f'evidence/{i:02d}-{mod[:3].lower()}.png' if result == 'VULNERABLE' else '—'
         status='Pass' if result=='PASS' else ('Fail' if result=='VULNERABLE' else 'Skipped')
         mjs=MEMBER_JS.get(owner) or ['manual_check.js']
-        ws.append([f'TC-{i:03d}', mod.lower(), cat.lower(), title.lower(), PRE.get(mod,'prerequisites met').lower(), msteps(mod,title,i).lower(), TDATA.get(mod,'n/a').lower(), expected.lower(), actual.lower(), result, sev, (pt or '—'), status.lower(), evid.lower(), mjs[(i-1)%len(mjs)], js_rich(JS_SNIP.get(mod,'// manual verification — no dedicated script'))])
+        ws.append([f'TC-{i:03d}', mod.lower(), cat.lower(), title.lower(), PRE.get(mod,'prerequisites met').lower(), msteps(mod,title,i).lower(), TDATA.get(mod,'n/a').lower(), expected.lower(), actual.lower(), result, sev, (pt or '—'), status.lower(), evid.lower(), mjs[(i-1)%len(mjs)], js_rich(JS_SNIP.get(mod,'// manual verification — no dedicated script'), mjs[(i-1)%len(mjs)])])
         style_row(ws, ws.max_row, sev_col=10, res_col=11)
         cc=ws.cell(ws.max_row,16)
         cc.fill=PatternFill('solid',fgColor='FF1E1E1E')
         cc.alignment=Alignment(vertical='top',wrap_text=True)
         r += 1
+    # paint script columns as editor pane
+    for rr in range(4, ws.max_row+1):
+        ws.cell(rr,15).fill=PatternFill('solid',fgColor='FF2D2D2D')
+        ws.cell(rr,15).font=Font(name='Consolas',size=9,bold=True,color='FFCCCCCC')
+        ws.cell(rr,15).alignment=Alignment(horizontal='center',vertical='top')
+        ws.cell(rr,16).fill=PatternFill('solid',fgColor='FF1E1E1E')
+        ws.cell(rr,16).alignment=Alignment(vertical='top',wrap_text=True)
     # scripts block
     ws.append([])
     ws.append(['Scripts Authored'])

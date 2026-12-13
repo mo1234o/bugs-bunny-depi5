@@ -4,7 +4,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.drawing.image import Image as XLImage
 from openpyxl.utils import get_column_letter
 
-SRC='SALLA-TESTCASES-v10-raw.xlsx'; DST='SALLA-TESTCASES-v11.xlsx'
+SRC='SALLA-TESTCASES-v10-raw.xlsx'; DST='SALLA-TESTCASES-v12.xlsx'
 wb=openpyxl.load_workbook(SRC)
 
 BLUE=PatternFill('solid',fgColor='FF4472C4')
