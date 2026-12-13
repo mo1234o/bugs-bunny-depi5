@@ -119,23 +119,23 @@ python bugsbunny_banner.py    :: Python equivalent
 
 | ID | Finding | Severity | Discovery | Remediation |
 |---|---|---|---|---|
-| PT-01 | Hardcoded OTP `123456` bypasses authentication entirely | 🔴 Critical | Static auth-flow review + dynamic OTP submission | Server-generated OTP, short TTL, attempt throttling |
-| PT-02 | Authentication state forgeable via `localStorage` | 🔴 Critical | Pre-load state injection (`logged:true`) | Server-issued signed sessions with rotation |
-| PT-03 | Wallet balance tampering via unsigned client state | 🔴 Critical | `avail/reserved/pending` key modification | Server-authoritative ledger |
-| PT-04 | Predictable session tokens → cross-tenant ATO | 🔴 Critical | Forged `demo:a-st2` in fresh browser context | CSPRNG tokens + server-side validation |
-| PT-05 | Entire backend dataset shipped client-side | 🔴 Critical | `localStorage` dump (accounts, plaintext passwords, products) | Zero-trust data layer; secrets never reach client |
-| PT-06 | Default credentials on every account & branch | 🔴 Critical | Credential enumeration (`nakheel/12345678`) | Forced rotation, Argon2id hashing, no defaults |
-| PT-07 | Business logic executed entirely client-side | 🟠 High | Static review — all decisions in JS | Re-implement enforcement server-side |
-| PT-08 | Courier settlement credits self-declared amount | 🟠 High | `declared` field abuse | Server-verified settlement, caps, review queue |
-| PT-09 | Session bearer token in `localStorage` | 🟠 High | Storage inspection | `HttpOnly` + `Secure` + `SameSite` cookies |
-| PT-10 | Authorization enforced only in client code (IDOR) | 🟠 High | Cross-account token & object reuse | Per-request server authorization |
-| PT-11 | Plaintext password storage | 🟡 Medium | Storage dump — cleartext credentials | Server-side hashing only |
-| PT-12 | Unbounded base64 media → storage DoS | 🟡 Medium | Quota exhaustion test | Object storage + signed URLs + size limits |
-| PT-13 | Third-party scripts without SRI | 🟡 Medium | CDN tag review | `integrity` + `crossorigin` attributes |
-| PT-14 | Predictable, replayable redemption codes | 🟡 Medium | Pattern analysis | CSPRNG codes, single-use, expiry |
-| PT-15 | No rate limiting / account lockout | ⚪ Low | OTP endpoint fuzzing | Rate limits, backoff, lockout policy |
-| PT-16 | Sensitive PII persisted unencrypted | 🟡 Medium | Storage dump PII review | Data minimization + encryption at rest |
-| PT-17 | Password policy enforced client-side only | 🟡 Medium | Policy bypass test | Server-side policy enforcement |
+| PT-01 | Complete Authentication Bypass — Hardcoded OTP Backdoor | 🔴 Critical | Static auth-flow review + dynamic OTP submission | Server-generated OTP, short TTL, attempt throttling |
+| PT-02 | Session Forgery — Full Account Access Without Credentials | 🔴 Critical | Pre-load state injection (`logged:true`) | Server-issued signed sessions with rotation |
+| PT-03 | Unlimited Wallet Forgery — Direct Financial Theft | 🔴 Critical | `avail/reserved/pending` key modification | Server-authoritative ledger |
+| PT-04 | Cross-Tenant Account Takeover via Predictable Tokens | 🔴 Critical | Forged `demo:a-st2` in fresh browser context | CSPRNG tokens + server-side validation |
+| PT-05 | Full Backend Database Exposed — Plaintext Credentials & Pricing | 🔴 Critical | `localStorage` dump (accounts, plaintext passwords, products) | Zero-trust data layer; secrets never reach client |
+| PT-06 | Default Credentials — Pre-Auth Account Compromise at Scale | 🔴 Critical | Credential enumeration (`nakheel/12345678`) | Forced rotation, Argon2id hashing, no defaults |
+| PT-07 | All Business Rules Client-Side — Enforcement Fully Bypassable | 🟠 High | Static review — all decisions in JS | Re-implement enforcement server-side |
+| PT-08 | Settlement Fraud — Self-Declared Wallet Credits | 🟠 High | `declared` field abuse | Server-verified settlement, caps, review queue |
+| PT-09 | Session Token Theft — Bearer Credentials in Client Storage | 🟠 High | Storage inspection | `HttpOnly` + `Secure` + `SameSite` cookies |
+| PT-10 | Insecure Direct Object Reference — Cross-Account Data Access | 🟠 High | Cross-account token & object reuse | Per-request server authorization |
+| PT-11 | Cleartext Password Storage — Credential Harvest at Scale | 🟡 Medium | Storage dump — cleartext credentials | Server-side hashing only |
+| PT-12 | Storage Exhaustion DoS via Unbounded Media Uploads | 🟡 Medium | Quota exhaustion test | Object storage + signed URLs + size limits |
+| PT-13 | Supply-Chain XSS — Unsigned Third-Party Scripts | 🟡 Medium | CDN tag review | `integrity` + `crossorigin` attributes |
+| PT-14 | Redemption Code Replay — Double-Spend Fraud | 🟡 Medium | Pattern analysis | CSPRNG codes, single-use, expiry |
+| PT-15 | Unlimited OTP Brute-Force — Zero Rate Limiting | ⚪ Low | OTP endpoint fuzzing | Rate limits, backoff, lockout policy |
+| PT-16 | Unencrypted PII at Rest — Mass Data Exposure | 🟡 Medium | Storage dump PII review | Data minimization + encryption at rest |
+| PT-17 | Password Policy Bypass — Client-Side Enforcement Only | 🟡 Medium | Policy bypass test | Server-side policy enforcement |
 
 Each finding is documented with CVSS vector, CWE mapping, reproduction steps, and screenshot evidence in `SALLA-PENTEST-REPORT.html`.
 

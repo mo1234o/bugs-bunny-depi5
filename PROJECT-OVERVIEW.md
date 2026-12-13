@@ -80,23 +80,23 @@ The final deliverable is a professional bug bounty report (`SALLA-PENTEST-REPORT
 
 | ID | Finding | Severity |
 |---|---|---|
-| PT-01 | Hardcoded OTP `123456` bypasses authentication | 🔴 Critical |
-| PT-02 | Auth state forgeable via `localStorage` | 🔴 Critical |
-| PT-03 | Wallet balance tampering (750,000 EGP forged) | 🔴 Critical |
-| PT-04 | Predictable tokens → cross-tenant account takeover | 🔴 Critical |
-| PT-05 | Entire backend dataset client-side (plaintext passwords) | 🔴 Critical |
-| PT-06 | Default credentials on every account | 🔴 Critical |
-| PT-07 | Business logic executed client-side | 🟠 High |
-| PT-08 | Courier settlement credits self-declared amount | 🟠 High |
-| PT-09 | Session token in `localStorage` | 🟠 High |
-| PT-10 | Client-side-only authorization (IDOR) | 🟠 High |
-| PT-11 | Plaintext password storage | 🟡 Medium |
-| PT-12 | Unbounded base64 media → storage DoS | 🟡 Medium |
-| PT-13 | Third-party scripts without SRI | 🟡 Medium |
-| PT-14 | Predictable, replayable redemption codes | 🟡 Medium |
-| PT-15 | No rate limiting / account lockout | ⚪ Low |
-| PT-16 | Sensitive PII persisted unencrypted | 🟡 Medium |
-| PT-17 | Password policy client-side only | 🟡 Medium |
+| PT-01 | Complete Authentication Bypass — Hardcoded OTP Backdoor | 🔴 Critical |
+| PT-02 | Session Forgery — Full Account Access Without Credentials | 🔴 Critical |
+| PT-03 | Unlimited Wallet Forgery — Direct Financial Theft | 🔴 Critical |
+| PT-04 | Cross-Tenant Account Takeover via Predictable Tokens | 🔴 Critical |
+| PT-05 | Full Backend Database Exposed — Plaintext Credentials & Pricing | 🔴 Critical |
+| PT-06 | Default Credentials — Pre-Auth Account Compromise at Scale | 🔴 Critical |
+| PT-07 | All Business Rules Client-Side — Enforcement Fully Bypassable | 🟠 High |
+| PT-08 | Settlement Fraud — Self-Declared Wallet Credits | 🟠 High |
+| PT-09 | Session Token Theft — Bearer Credentials in Client Storage | 🟠 High |
+| PT-10 | Insecure Direct Object Reference — Cross-Account Data Access | 🟠 High |
+| PT-11 | Cleartext Password Storage — Credential Harvest at Scale | 🟡 Medium |
+| PT-12 | Storage Exhaustion DoS via Unbounded Media Uploads | 🟡 Medium |
+| PT-13 | Supply-Chain XSS — Unsigned Third-Party Scripts | 🟡 Medium |
+| PT-14 | Redemption Code Replay — Double-Spend Fraud | 🟡 Medium |
+| PT-15 | Unlimited OTP Brute-Force — Zero Rate Limiting | ⚪ Low |
+| PT-16 | Unencrypted PII at Rest — Mass Data Exposure | 🟡 Medium |
+| PT-17 | Password Policy Bypass — Client-Side Enforcement Only | 🟡 Medium |
 
 *(Note: severity counts per report — 6 Critical / 4 High / 4 Medium / 3 Low in the detailed matrix; grouped summary above uses the executive table.)*
 

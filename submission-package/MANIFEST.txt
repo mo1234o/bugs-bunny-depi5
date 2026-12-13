@@ -1,0 +1,28 @@
+============================================================
+BUGS BUNNY TEAM — DELIVERABLES PACKAGE
+Bug Bounty Report SRT-2026-001 · Salla Platform Assessment
+============================================================
+
+CONTENTS
+--------
+SALLA-PENTEST-REPORT.html   Full technical report (17 findings)
+Salla-Pentest-Report-v1.2   Word edition (delivered separately)
+PENTEST-REPORT.html         Arabic report edition
+PROJECT-OVERVIEW.md         Complete engagement documentation
+README.md                   GitHub-facing documentation
+SALLA-TESTCASES.xlsx        168 test cases — owners, results, evidence map
+BugsBunny-Presentation-v2   11-slide team presentation (PowerPoint)
+DEPI-Slide.png/.pptx        Single-slide DEPI roadmap infographic
+TEAM-CHAT.html              Engagement communication archive
+TEAM.html                   Team roster
+WORKPLAN.html/.md           10-day engagement plan
+pentest.js                  Automated exploitation suite
+verify.js                   Regression verification script
+PENTEST-TERMINAL.bat        Interactive Windows test terminal
+banner.js / bugsbunny_banner.py   CLI banner engines
+evidence/                   9 screenshots + 2 localStorage dumps
+team-logo.png / salla-logo.png / depi-logo.png   Branding assets
+
+FINDINGS: 17 total — 6 Critical, 3 High, 7 Medium, 1 Low
+TEAM: 5 members — Mostafa (Lead), Shorouk (Mobile), Farouk (AppSec),
+      Amr (Pentest), Zahran (QA/Report)

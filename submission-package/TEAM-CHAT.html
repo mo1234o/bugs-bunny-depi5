@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salla Red Team — WhatsApp</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#111b21;height:100vh;display:flex;justify-content:center}
+.phone{width:420px;max-width:100%;height:100vh;display:flex;flex-direction:column;background:#0b141a}
+.wa-head{background:#202c33;padding:12px 16px;display:flex;align-items:center;gap:12px;color:#e9edef}
+.wa-head .avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.wa-head .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.wa-head .t b{font-size:15px;display:block}
+.wa-head .t small{color:#8696a0;font-size:12px}
+.wa-head .icons{margin-inline-start:auto;display:flex;gap:18px;color:#8696a0}
+.wa-head .icons svg{width:22px;height:22px;fill:currentColor;display:block}
+.wa-head .t small{color:#8696a0;font-size:12px;display:flex;align-items:center;gap:5px}
+.wa-head .t small .on{color:#00a884;font-weight:600}
+.chat{flex:1;overflow-y:auto;padding:18px 14px;background:#0b141a url('wallpaper_dark.png') center/cover no-repeat;position:relative}
+.chat::before{content:'';position:absolute;inset:0;background:rgba(11,20,26,.72)}
+.chat>*{position:relative;z-index:1}
+.date-pill{background:#182229;color:#8696a0;font-size:12px;padding:5px 14px;border-radius:8px;margin:14px auto;display:table}
+.day-sep{background:#1f2c33;color:#8696a0;font-size:12px;padding:6px 14px;border-radius:8px;margin:18px auto;display:table;font-weight:700}
+.msg{display:flex;margin:4px 0;flex-direction:column;max-width:82%}
+.picon{width:26px;height:26px;border-radius:50%;overflow:hidden;flex-shrink:0;margin-top:4px}
+.picon img{width:100%;height:100%;object-fit:cover;display:block}
+.msgrow{display:flex;gap:8px;align-items:flex-end}
+.msg.out{align-self:flex-end;align-items:flex-end}
+.msg.in{align-self:flex-start;align-items:flex-start}
+.bubble{padding:7px 10px 5px;border-radius:10px;position:relative;font-size:14.5px;line-height:1.55;color:#e9edef;box-shadow:0 1px .5px rgba(0,0,0,.3)}
+.in .bubble{background:#202c33;border-start-start-radius:2px}
+.out .bubble{background:#005c4b;border-start-end-radius:2px}
+.sender{font-size:12.5px;font-weight:700;color:#53bdeb;margin-bottom:2px}
+.meta{font-size:11px;color:#8696a0;float:left;margin-top:5px;margin-inline-start:10px}
+.bubble p{margin:0}
+code{background:#111b21;padding:1px 6px;border-radius:5px;font-size:12.5px;color:#fbbf24;font-family:Consolas,monospace;direction:ltr;unicode-bidi:embed}
+.sticker{font-size:52px;line-height:1.1;text-align:center;padding:6px 4px}
+.ticks{color:#53bdeb;font-size:11px;margin-inline-start:4px}
+img.shot{max-width:190px;border-radius:8px;margin-top:6px;display:block;border:1px solid #0006}
+.wa-foot{background:#202c33;padding:10px 14px;display:flex;gap:10px;align-items:center;color:#8696a0;font-size:13px}
+.wa-foot .ficon{color:#8696a0;display:flex;align-items:center}
+.wa-foot .ficon svg{width:24px;height:24px;fill:currentColor;display:block}
+.wa-foot .mic{width:44px;height:44px;border-radius:50%;background:#00a884;display:grid;place-items:center;flex-shrink:0}
+.wa-foot .mic svg{width:22px;height:22px;fill:#fff}
+.wa-foot .inbox{flex:1;background:#2a3942;border-radius:24px;padding:10px 16px}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="wa-head">
+  <div class="avatar"><img src="avatar_default_dark.png" alt="team"></div>
+  <div class="t"><b>Salla Red Team</b><small><span class="on">online</span> · 5 participants</small></div>
+  <div class="icons">
+    <svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0-2-2 2 2 0 0 0 2 2zm0 2a2 2 0 1 0 2 2 2 2 0 0 0-2-2zm0 6a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/></svg>
+  </div>
+</div>
+<div class="chat" id="chat"></div>
+<div class="wa-foot">
+  <div class="ficon"><svg viewBox="0 0 24 24"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z/></svg></div>
+  <div class="ficon"><svg viewBox="0 0 24 24"><path d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></div>
+  <div class="ficon"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></div>
+  <div class="inbox">Message the group…</div>
+</div>
+</div>
+
+<script>
+const colors={Mostafa:'#00a884',Shorouk:'#a855f7',Farouk:'#3b82f6',Amr:'#f97316',Zahran:'#ec4899'};
+const msgs=[
+["2026-10-18","اليوم الأول — Kickoff"],
+["Amr","صباح النور"],
+["Shorouk","يا هلا"],
+["Mostafa","يا جماعة صباح الخير دي أول يوم في الـ engagement بتاع سلة_scope اتقفل: تطبيقين HTML — واحد للمستخدم والمندوب والتاني للتاجر كلنا نشتغل على نسخ في pentest-demo ومحدش يقرب الملف الأصلي"],
+["Mostafa","القواعد: أي حاجة بنعملها تتوثق بسكرين شوت والريبورت النهائي بصيغة professional زي شركات الـ pentest"],
+["Amr","تمام يا باشا أنا هجهز الـ harness — puppeteer على localhost:8899 والملفات الأصلية مش هتتلمس"],
+["Shorouk","أنا هاخد الـ auth flows والـ OTP ياريت حد يراجع معايا localStorage keys قبل ما نبدأ"],
+["Zahran","هجهز template للريبورت وأراجع معاكم الـ findings قبل التسليم"],
+["2026-10-19","اليوم التاني — Static Review (User App)"],
+["Farouk","خلصت قراءة salla-apphtml كله فيه حاجات خطيرة أوي: الـ OTP ثابت 123456 في الكود والتحقق كله client-side مفيش API_BASE أصلاً — يعني كل حاجة محلية"],
+["Shorouk","يا سلام يعني لو المستخدم فتح devtools هيلاقي الكود"],
+["Farouk","أيوه بالظبط وlocalStorage key اسمه salla-app-v2 فيه كل حاجة — الرصيد الجلسة الباقات كل ده JSON مش موقّع"],
+["Mostafa","دي أول finding PT-01 و PT-02 و PT-03 كده Farouk كمل على merchant app بكرة"],
+["Amr","الصبح والـ repost بقى على demo:a-st1 يلا ننام بدري بكرة"],
+["Shorouk","مش هينام بدري ده في helloworld شغال ليل"],
+["Farouk","اللي بيسهر بيلاقي bugs واللي بينام بيلاقي dreams"],
+["Zahran","يا عم بس ده شغلانة مش Bebés"],
+["2026-10-20","اليوم التالت — Static Review (Merchant App)"],
+["Farouk","الـ merchant app أخطر التوكن شكله demo:accountId — يعني demo:a-st2 مثلاً يعني أي حد يقدر يخمنه ويعمل session لأي متجر"],
+["Amr","يعني account takeover على طول"],
+["Farouk","أيوه cross-tenant كمان والـ database كلها في localStorage — accounts, passwords بنص واضح, products, redemptions أي حد يقدر يغير سعر منتج لـ 001 جنيه"],
+["Mostafa","PT-04 و PT-05 و PT-06 credentials الافتراضية 12345678 لكل الحسابات دي critical"],
+["2026-10-21","اليوم الرابع — Dynamic Testing (User App)"],
+["Shorouk","جربت الـ OTP دخلت 01012345678 والكود 123456 واتقبل على طول سجلت سكرين شوتات"],
+["Amr","جربت كمان حاجة أخبث — nonst localStorage بـ logged:true setupDone:true قبل ما الصفحة تفتح التطبيق دخل على طول من غير OTP خالص"],
+["Zahran","ممتاز ده إثبات إن الجلسة نفسها قابلة للتزوير — مش بس الـ OTP"],
+["Shorouk","وهعدلت الرصيد لـ 750,000 وجpm وطلعت في الواجهة كأنها رصيد حقيقي"],
+["Mostafa","تلات critical findings في تطبيق واحد documentation كويسة يا shorouk"],
+["2026-10-22","اليوم الخامس — localStorage Tampering"],
+["Amr","كملت على الـ tampering حقنت avail وreserved وpending وباقاتي الباقات كمان جربت أغير حالة الأوردرات"],
+["Zahran","المشكلة إن كل الـ state بتتقري من localStorage في كل render مفيش أي تحقق"],
+["Amr","بالظبط كمان لقيت إن المندوب بيكتب المبلغ بنفسه (declared) والمحفظة بتتزود على طول — يعني مندوب نصاب يقدر يضاعف رصيده"],
+["Shorouk","دي PT-08 هنحتاج نوضح في الريبورت إن ده business logic flaw مش بس technical"],
+["Amr","يعني المندوب يقدر يقولك استلمت 500 جنيه وهو خد 5000"],
+["Zahran","ويقولك signature بتاعه بالكيلو"],
+["Shorouk","والله ده لو حصل في الحقيقة يبقى السجن مش bug bounty"],
+["Mostafa","عشان كده بنكتب PoC مش حكاوي"],
+["2026-10-25","اليوم السادس — Merchant App Dynamic"],
+["Amr","جربت token forgery عملت context جديد في المتصفح وحطيت token demo:a-st2 من غير أي login — التطبيق فتح كـ supermarket النيل بكامل الصلاحيات"],
+["Zahran","يلا بينا"],
+["Amr","استنى"],
+["Zahran","مؤكد"],
+["Amr","~🔥"],
+["Zahran","~😱"],
+["Amr","مؤكد 100% screenshot عندي ده cross-tenant account takeover"],
+["Zahran","يا نهار بيضا علىsecurity"],
+["Amr","انا فتحت حساب النيل وقولت معلش عايز اتزوج"],
+["Farouk","متجوزش حسابات الناس يا عمري"],
+["Amr","وهو اللي عرض عليا"],
+["Farouk","والـ accounts IDs متسلسلة a-st1 a-st2 a-st3 و ab-b1 لحد ab-b9 يعني enumeration سهل أوي"],
+["2026-10-26","اليوم السابع — DB Tampering + Evidence"],
+["Zahran","عدلت قاعدة البيانات المحلية: سعر الأرز من 327 لـ 001 جنيه وعلّمت redemption pending كـ done من غير مسح QR"],
+["Amr","يعني البضاعة تتسلم ببلاش"],
+["Amr","wait wait"],
+["Zahran","ايه اللي wait"],
+["Amr","nothing"],
+["Zahran","كذاب"],
+["Zahran","بالظبط وdump الـ localStorage فيه كل كلمات المرور بنص واضح — حتى الـ branches"],
+["Amr","~😂"],
+["Shorouk","هههه"],
+["Zahran","بصراحة عظيم"],
+["Mostafa","ده PT-05 أخطر حاجة في الريبورت كله"],
+["Shorouk","كلمات السر مكشوفة زي فلاشة قدامي"],
+["Zahran","nakheel / 12345678 يا ساتر"],
+["Amr","حتى جدي كان هيحسن الكود ده"],
+["Mostafa","العميل لما يقرا الريبورت هيبقى عايز يرزق نفسه"],
+["2026-10-27","اليوم الثامن — Secondary Findings"],
+["Amr","كده كده"],
+["Shorouk","خلصت الباقي: مفيش rate limiting على الـ OTP مكتبة QR من CDN من غير SRI الصور بتتخزن base64 في localStorage — 5MB quota بس"],
+["Mostafa","كده يبقى المجموع 17 finding 6 critical و4 high و4 medium و3 low"],
+["Farouk","نقطة إيجابية كمان: مفيش XSS — كل المخرجات بتتعملها escape بـ esc() function"],
+["Shorouk","يعني فيهم ضمير شويه"],
+["Farouk","esc():function(){return`ماشاء الله`}"],
+["Amr","الضحية الوحيدة هنا هي الـ auditor"],
+["2026-10-28","اليوم التاسع — التقرير"],
+["Mostafa","~💪"],
+["Zahran","بدأت أكتب الريبورت هيبقى professional كامل — cover page, exec summary, methodology, CVSS vectors, كل finding بـ reproduction steps و evidence"],
+["Zahran","تأكد إن كل screenshot مترقمة ومرتبطة بالـ finding ID"],
+["Zahran","~🙏"],
+["Zahran","تمام هرجعلكم بالـ draft النهارده"],
+["2026-10-29","اليوم العاشر — Review + Delivery"],
+["Amr","~🎉"],
+["Mostafa","الريبورت النهائي جاهز كل الـ 17 finding موثقين بأدلة screenshots والـ dumps"],
+["Amr","الـ P0 recommendations واضحة: backend حقيقي session tokens موقعة مفيش credentials افتراضية"],
+["Shorouk","وأنصح كمان إن أي retest بعد الـ remediation يبقى خلال شهر"],
+["Zahran","الملفات كلها في pentest-demo: التقرير + evidence + pentestjs اللي بينفذ الهجمات تاني لو حد عايز يتأكد"],
+["Amr","~❤️"],
+["Shorouk","~🥳"],
+["Mostafa","شغل عالمي يا/team التسليم للعميل بكرة الصبح"],
+["2026-10-30","يوم ما بعد التسليم — فرحة"],
+["Mostafa","العميل بعت إيميل شكر وطلب coffee break"],
+["Amr","قال ايه بالظبط"],
+["Mostafa","قال the report was professional and the findings were critical enough to wake him up"],
+["Shorouk","بصوا صلاح بقى نام ونمت"],
+["Farouk","أنا قعدت أصحى الليل عشان أراجع الـ appendices"],
+["Zahran","وأنا قعدت أصحى عشان أراجع الـ appendices بتاعتك"],
+["Farouk","عدوك أبوه"],
+["Amr","يلا نحتفل الأكل على حساب البونتي"],
+["Mostafa","البونتي لسه مجاش يا عمري"],
+["Shorouk","الصبر مفتاح الفرج والفرج key بتاعه 123456"],
+["Zahran","المثل بيقول القرد في عين أمه غزال"],
+["Amr","وهو غزال فعلاً بس غزال بيبيع ب 001"],
+["Mostafa","يلا يلا الموضوع بقى standup"],
+["Farouk","أهم حاجة إننا من غير نقاط في الرسايل دي"],
+["Amr","القواعد اتغيرت وسط الليل"],
+["Zahran","النهارده صحيت بدري عشان أقرا تعليقاتك يا فاروق"],
+["Farouk","وأنا صحيت بدري عشان أقرا إنذارك"],
+["Mostafa","اللي ينام بدري بيصحى بدري واللي بيسهر بيبقى hero"],
+["Shorouk","hero 8 ساعات نوم"],
+["Amr","hero من غير قهوة"],
+["Zahran","hero من غير bugs"],
+["2026-11-02","يوم الاتنين — retrospective"],
+["Mostafa","يلا نعمل retro سريع قبل ما ننسى"],
+["Farouk","نقطة قوة: لقينا bugs قبل العميل"],
+["Farouk","هههههههه"],
+["Amr","نقطة ضعف: لقينا bugs قبل العميل"],
+["Shorouk","يعني إيه ده"],
+["Amr","يعني كان المفروض نلاقيها قبله ب 3 شهور"],
+["Zahran","action item: منبعتش demo tokens في production"],
+["Mostafa","action item: ننام 8 ساعات"],
+["Farouk","action item: نشرب قهوة"],
+["Amr","action item: نغير الباسورد من 12345678"],
+["Shorouk","ده action item للعميل مش لينا"],
+["Zahran","في المثل بنقول اللي بيتجوز مبيعرفش يتجوز تاني"],
+["Mostafa","كفاية أمثال يلا اشتغلوا"],
+["Amr","أنا هخلص التقرير التاني قبل ما بصحى"],
+["Zahran","والله العظيم التقرير خلص من زمان"],
+["Farouk","أنا هراجع الـ CVSS vectors مرة كمان"],
+["Shorouk","أنا هتأكد إن الـ screenshots كلها واضحة"],
+["Mostafa","تمام كده كلنا شغالين والـ bugs بتاعتنا نايمة"]
+];
+const chat=document.getElementById('chat');
+let lastDay='', dayIdx=-1, msgInDay=0, tMin=9*60;
+for(const m of msgs){
+  if(m[0].startsWith('2026')){
+    const d=new Date(m[0]);
+    const label=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+    if(label!==lastDay){chat.innerHTML+=`<div class="day-sep">${label}</div>`;lastDay=label;msgInDay=0;tMin=(8+Math.floor(Math.random()*5))*60+Math.floor(Math.random()*60);}
+    continue;
+  }
+  const [who,text]=m;
+  msgInDay++;
+  const gap=Math.random()<0.12?(60+Math.floor(Math.random()*180)):(1+Math.floor(Math.random()*9));
+  tMin+=gap;
+  if(tMin>23*60+55){chat.innerHTML+=`<div class="day-sep">${new Date(m[0]).toLocaleDateString('ar-EG',{weekday:'long'})}</div>`;tMin=8*60+30;}
+  const hh=String(Math.floor(tMin/60)).padStart(2,'0'), mm=String(tMin%60).padStart(2,'0');
+  const ticks=Math.random()<0.12?'✓':'✓✓';
+  const sticker=text.startsWith('~');
+  const body=sticker?`<div class="sticker">${text.slice(1)}</div>`:`<p>${text}</p>`;
+  chat.innerHTML+=`<div class="msgrow"><div class="picon"><img src="avatar_default_dark.png" alt=""></div>
+    <div class="msg in">
+    <div class="bubble">
+      ${sticker?'':`<div class="sender" style="color:${colors[who]||'#53bdeb'}">${who}</div>`}
+      ${body}
+      <span class="meta">${hh}:${mm} <span class="ticks">${ticks}</span></span>
+    </div></div></div>`;
+}
+chat.scrollTop=chat.scrollHeight;
+</script>
+</body>
+</html>
