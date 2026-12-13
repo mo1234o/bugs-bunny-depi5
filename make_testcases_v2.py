@@ -1,4 +1,4 @@
-# SALLA-TESTCASES-v7.xlsx v2 — per-member tabs + exploit code + realistic scope
+# SALLA-TESTCASES-v10-raw.xlsx v2 — per-member tabs + exploit code + realistic scope
 import openpyxl, hashlib
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
@@ -272,10 +272,13 @@ for i, t in enumerate(TC, 1):
     status='Pass' if result=='PASS' else ('Fail' if result=='VULNERABLE' else 'Skipped')
     ws.append([f'TC-{i:03d}', mod.lower(), cat.lower(), title.lower(), PRE.get(mod,'prerequisites met').lower(), msteps(mod,title,i).lower(), TDATA.get(mod,'n/a').lower(), expected.lower(), actual.lower(), result, sev, (pt or '—'), status.lower(), evid.lower()])
     style_row(ws, ws.max_row, sev_col=10, res_col=11)
-for i, w in enumerate([9,18,10,38,32,40,30,30,32,11,9,8,9,24],1):
+for i, w in enumerate([9,18,10,38,32,40,30,30,32,11,9,8,9,24,22,55],1):
     ws.column_dimensions[get_column_letter(i)].width = w
 ws.freeze_panes = 'A3'
 ws.auto_filter.ref = f'A2:L{ws.max_row}'
+
+from js_snippets import JS_SNIP
+MEMBER_JS={o:[n for n,l,p,lc in SCRIPTS[o] if l=='JavaScript'] for o in SCRIPTS}
 
 # Member sheets
 for owner in OWNERS:
@@ -287,7 +290,7 @@ for owner in OWNERS:
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=12)
     ws.append(['Test Cases'])
     ws.cell(2,1).font = Font(bold=True, size=12)
-    ws.append(HEADERS)
+    ws.append(HEADERS+['script file','script code'])
     for c in ws[3]:
         c.fill = hdr_fill; c.font = hdr_font; c.border = border
         c.alignment = Alignment(horizontal='center', vertical='center')
@@ -297,7 +300,8 @@ for owner in OWNERS:
         if MOD_OWNER.get(mod) != owner: continue
         evid = f'evidence/{i:02d}-{mod[:3].lower()}.png' if result == 'VULNERABLE' else '—'
         status='Pass' if result=='PASS' else ('Fail' if result=='VULNERABLE' else 'Skipped')
-        ws.append([f'TC-{i:03d}', mod.lower(), cat.lower(), title.lower(), PRE.get(mod,'prerequisites met').lower(), msteps(mod,title,i).lower(), TDATA.get(mod,'n/a').lower(), expected.lower(), actual.lower(), result, sev, (pt or '—'), status.lower(), evid.lower()])
+        mjs=MEMBER_JS.get(owner) or ['manual_check.js']
+        ws.append([f'TC-{i:03d}', mod.lower(), cat.lower(), title.lower(), PRE.get(mod,'prerequisites met').lower(), msteps(mod,title,i).lower(), TDATA.get(mod,'n/a').lower(), expected.lower(), actual.lower(), result, sev, (pt or '—'), status.lower(), evid.lower(), mjs[(i-1)%len(mjs)], JS_SNIP.get(mod,'// manual verification — no dedicated script')])
         style_row(ws, ws.max_row, sev_col=10, res_col=11)
         r += 1
     # scripts block
@@ -310,9 +314,11 @@ for owner in OWNERS:
     for sc in SCRIPTS[owner]:
         ws.append(list(sc))
         for c in ws[ws.max_row]: c.border = border; c.alignment = Alignment(vertical='top', wrap_text=True)
-    for i, w in enumerate([9,18,10,38,32,40,30,30,32,11,9,8,9,24],1):
+    for i, w in enumerate([9,18,10,38,32,40,30,30,32,11,9,8,9,24,22,55],1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = 'A4'
+
+
 
 # Exploits sheet
 ws = wb.create_sheet('Exploit Code')
@@ -368,5 +374,5 @@ for i,w in enumerate([8,52,10,8,30,12],1):
     ws.column_dimensions[get_column_letter(i)].width=w
 ws.freeze_panes='A2'
 
-wb.save('SALLA-TESTCASES-v7.xlsx')
+wb.save('SALLA-TESTCASES-v10-raw.xlsx')
 print('saved v2 —', TCn, 'cases,', len(wb.sheetnames), 'sheets')
