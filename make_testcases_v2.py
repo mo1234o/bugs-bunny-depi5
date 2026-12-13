@@ -1,4 +1,4 @@
-# SALLA-TESTCASES-v4.xlsx v2 — per-member tabs + exploit code + realistic scope
+# SALLA-TESTCASES-v5.xlsx v2 — per-member tabs + exploit code + realistic scope
 import openpyxl, hashlib
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
@@ -144,7 +144,7 @@ thin = Side(style='thin', color='D8DEE9')
 border = Border(left=thin, right=thin, top=thin, bottom=thin)
 sev_fill = {'Critical': 'F8D7DA', 'High': 'FDEBD0', 'Medium': 'FEF9E7', 'Low': 'D6EAF8', 'Info': 'E8E8E8'}
 res_fill = {'VULNERABLE': 'F8D7DA', 'PASS': 'D5F5E3'}
-HEADERS = ['tc-id','module','category','title','pre-conditions','test steps','test data','expected result','actual result','result','severity','pt-ref','status','evidence']
+HEADERS = ['tc-id','module','category','title','pre-conditions','test steps','test data','expected result','actual result','result','severity','status','evidence']
 
 PRE = {
  'Authentication':'User account exists in system; app launched; network monitored',
@@ -270,9 +270,9 @@ for i, t in enumerate(TC, 1):
     mod, cat, title, steps, expected, actual, result, sev, pt = t
     evid = f'evidence/{i:02d}-{mod[:3].lower()}.png' if result == 'VULNERABLE' else '—'
     status='Pass' if result=='PASS' else ('Fail' if result=='VULNERABLE' else 'Skipped')
-    ws.append([f'TC-{i:03d}', mod.lower(), cat.lower(), title.lower(), PRE.get(mod,'prerequisites met').lower(), msteps(mod,title,i).lower(), TDATA.get(mod,'n/a').lower(), expected.lower(), actual.lower(), result, sev, pt or '—', status.lower(), evid.lower()])
-    style_row(ws, ws.max_row, sev_col=11, res_col=10)
-for i, w in enumerate([9,18,10,38,32,40,30,30,32,11,9,8,9,24],1):
+    ws.append([f'TC-{i:03d}', mod.lower(), cat.lower(), title.lower(), PRE.get(mod,'prerequisites met').lower(), msteps(mod,title,i).lower(), TDATA.get(mod,'n/a').lower(), expected.lower(), actual.lower(), result, sev, status.lower(), evid.lower()])
+    style_row(ws, ws.max_row, sev_col=10, res_col=9)
+for i, w in enumerate([9,18,10,38,32,40,30,30,32,11,8,9,24],1):
     ws.column_dimensions[get_column_letter(i)].width = w
 ws.freeze_panes = 'A3'
 ws.auto_filter.ref = f'A2:L{ws.max_row}'
@@ -297,8 +297,8 @@ for owner in OWNERS:
         if MOD_OWNER.get(mod) != owner: continue
         evid = f'evidence/{i:02d}-{mod[:3].lower()}.png' if result == 'VULNERABLE' else '—'
         status='Pass' if result=='PASS' else ('Fail' if result=='VULNERABLE' else 'Skipped')
-        ws.append([f'TC-{i:03d}', mod.lower(), cat.lower(), title.lower(), PRE.get(mod,'prerequisites met').lower(), msteps(mod,title,i).lower(), TDATA.get(mod,'n/a').lower(), expected.lower(), actual.lower(), result, sev, pt or '—', status.lower(), evid.lower()])
-        style_row(ws, ws.max_row, sev_col=11, res_col=10)
+        ws.append([f'TC-{i:03d}', mod.lower(), cat.lower(), title.lower(), PRE.get(mod,'prerequisites met').lower(), msteps(mod,title,i).lower(), TDATA.get(mod,'n/a').lower(), expected.lower(), actual.lower(), result, sev, status.lower(), evid.lower()])
+        style_row(ws, ws.max_row, sev_col=10, res_col=9)
         r += 1
     # scripts block
     ws.append([])
@@ -310,7 +310,7 @@ for owner in OWNERS:
     for sc in SCRIPTS[owner]:
         ws.append(list(sc))
         for c in ws[ws.max_row]: c.border = border; c.alignment = Alignment(vertical='top', wrap_text=True)
-    for i, w in enumerate([9,18,10,38,32,40,30,30,32,11,9,8,9,24],1):
+    for i, w in enumerate([9,18,10,38,32,40,30,30,32,11,8,9,24],1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = 'A4'
 
@@ -368,5 +368,5 @@ for i,w in enumerate([8,52,10,8,30,12],1):
     ws.column_dimensions[get_column_letter(i)].width=w
 ws.freeze_panes='A2'
 
-wb.save('SALLA-TESTCASES-v4.xlsx')
+wb.save('SALLA-TESTCASES-v5.xlsx')
 print('saved v2 —', TCn, 'cases,', len(wb.sheetnames), 'sheets')
