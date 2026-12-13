@@ -1,4 +1,4 @@
-# SALLA-TESTCASES-v6.xlsx v2 — per-member tabs + exploit code + realistic scope
+# SALLA-TESTCASES-v7.xlsx v2 — per-member tabs + exploit code + realistic scope
 import openpyxl, hashlib
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
@@ -144,7 +144,7 @@ thin = Side(style='thin', color='D8DEE9')
 border = Border(left=thin, right=thin, top=thin, bottom=thin)
 sev_fill = {'Critical': 'F8D7DA', 'High': 'FDEBD0', 'Medium': 'FEF9E7', 'Low': 'D6EAF8', 'Info': 'E8E8E8'}
 res_fill = {'VULNERABLE': 'F8D7DA', 'PASS': 'D5F5E3'}
-HEADERS = ['tc-id','module','category','title','pre-conditions','test steps','test data','expected result','actual result','result','severity','finding','status','evidence']
+HEADERS = ['test case','module','category','title','pre-conditions','test steps','test data','expected result','actual result','result','severity','finding','status','evidence']
 
 PRE = {
  'Authentication':'User account exists in system; app launched; network monitored',
@@ -368,5 +368,5 @@ for i,w in enumerate([8,52,10,8,30,12],1):
     ws.column_dimensions[get_column_letter(i)].width=w
 ws.freeze_panes='A2'
 
-wb.save('SALLA-TESTCASES-v6.xlsx')
+wb.save('SALLA-TESTCASES-v7.xlsx')
 print('saved v2 —', TCn, 'cases,', len(wb.sheetnames), 'sheets')
