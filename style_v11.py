@@ -1,0 +1,123 @@
+# style pass v9b - images row / title banner / sub-header / column headers
+import openpyxl, re, json, os
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.drawing.image import Image as XLImage
+from openpyxl.utils import get_column_letter
+
+SRC='SALLA-TESTCASES-v10-raw.xlsx'; DST='SALLA-TESTCASES-v11.xlsx'
+wb=openpyxl.load_workbook(SRC)
+
+BLUE=PatternFill('solid',fgColor='FF4472C4')
+YEL=PatternFill('solid',fgColor='FFFFC000')
+DARK=PatternFill('solid',fgColor='FF1F3864')
+IMGROW=PatternFill('solid',fgColor='FF0B0E14')
+WHITE=Font(bold=True,color='FFFFFFFF',size=11)
+YELF=Font(bold=True,color='FF000000',size=11)
+CTR=Alignment(horizontal='center',vertical='center',wrap_text=False)
+WRAP=Alignment(vertical='top',wrap_text=True)
+NOWRAP=Alignment(vertical='top',wrap_text=False)
+thin=Side(style='thin',color='FFBFBFBF')
+BORDER=Border(left=thin,right=thin,top=thin,bottom=thin)
+
+ORDER=[('hdr_imgs/img1.png',112,84),('hdr_imgs/img2.png',118,140),('hdr_imgs/img0.png',155,62)]
+
+def parse_cell(x):
+    col=''.join(ch for ch in x if ch.isalpha()); row=int(''.join(ch for ch in x if ch.isdigit()))
+    n=0
+    for ch in col: n=n*26+ord(ch)-64
+    return n,row
+
+def add_images(ws,positions):
+    for (p,w,h),col in zip(ORDER,positions):
+        im=XLImage(p); im.width=w; im.height=h
+        im.anchor=f'{get_column_letter(col+1)}1'
+        ws.add_image(im)
+
+# per-sheet layout plan: (extra_top_rows, title_text, sub_text, has_col_headers)
+PLAN={
+ 'Summary':      (1,'Bugs Bunny Team — Engagement Summary — SRT-2026-001',None,False),
+ 'Test Cases':   (1,None,None,True),
+ 'Mostafa':      (1,None,'Test Cases',True),
+ 'Shorouk':      (1,None,'Test Cases',True),
+ 'Farouk':       (1,None,'Test Cases',True),
+ 'Amr':          (1,None,'Test Cases',True),
+ 'Zahran':       (1,None,'Test Cases',True),
+ 'Exploit Code': (3,'Bugs Bunny Team — Exploit Code Registry — SRT-2026-001','Exploit Code',True),
+ 'Findings Map': (3,'Bugs Bunny Team — Findings Map — SRT-2026-001','Findings Map',True),
+}
+
+for ws in wb.worksheets:
+    t=ws.title; ncols=ws.max_column
+    widths=([9,15,10,42,38,58,34,44,44,10,10,10,9,26,22,110] if ncols>=16 else [9,15,10,42,38,58,34,44,44,10,10,10,9,26]) if ncols>=14 else ([10,45,10,32,60,30] if ncols==6 else [32,16,12,45])
+    for i,w in enumerate(widths,1):
+        ws.column_dimensions[get_column_letter(i)].width=w
+
+    extra,title,sub,has_hdr=PLAN[t]
+    # save merges, insert rows, restore merges shifted down
+    merges=[str(m) for m in ws.merged_cells.ranges]
+    for m in list(ws.merged_cells.ranges): ws.unmerge_cells(str(m))
+    ws.insert_rows(1,extra)
+    for m in merges:
+        a,b=m.split(':'); c1,r1=parse_cell(a); c2,r2=parse_cell(b)
+        ws.merge_cells(start_row=r1+extra,start_column=c1,end_row=r2+extra,end_column=c2)
+
+    # row1 images band
+    ws.row_dimensions[1].height=150
+    for c in range(1,ncols+1): ws.cell(1,c).fill=IMGROW
+    pos=[0,6,11] if ncols>=14 else ([0,2,5] if ncols==6 else [0,1,3])
+    add_images(ws,pos)
+
+    r=2
+    if title: ws.cell(r,1).value=title
+    ws.row_dimensions[r].height=34
+    for c in range(1,ncols+1):
+        cell=ws.cell(r,c); cell.fill=DARK
+        cell.font=Font(bold=True,color='FFFFFFFF',size=13)
+        cell.alignment=Alignment(horizontal='center',vertical='center')
+    r+=1
+    if sub:
+        ws.cell(r,1).value=sub
+        ws.row_dimensions[r].height=26
+        for c in range(1,ncols+1):
+            cell=ws.cell(r,c); cell.fill=YEL; cell.font=YELF; cell.alignment=CTR
+        r+=1
+    hdr_row=r if has_hdr else None
+
+    if has_hdr:
+        ws.row_dimensions[hdr_row].height=28
+        for c in range(1,ncols+1):
+            cell=ws.cell(hdr_row,c); cell.fill=BLUE; cell.font=WHITE; cell.alignment=CTR; cell.border=BORDER
+        first_data=hdr_row+1
+    else:
+        first_data=2+extra  # summary: everything after banner row2
+        # restyle summary data rows lightly
+    wrapcols={6,7,8,9} if ncols>=14 else set()
+    start=first_data if has_hdr else 3
+    for row in ws.iter_rows(min_row=start):
+        for cell in row:
+            if cell.value is None: continue
+            cell.border=BORDER
+            cell.alignment=WRAP if cell.column in wrapcols else NOWRAP
+    if has_hdr: ws.freeze_panes=f'A{hdr_row+1}'
+
+    # embed editor screenshots in script code column (member tabs only)
+    if t in ('Mostafa','Shorouk','Farouk','Amr','Zahran'):
+        man=json.load(open('code_manifest.json',encoding='utf-8'))
+        keymap={(c['sheet'],c['tcid']):c['key'] for c in man['cells']}
+        from PIL import Image as PI
+        for row in ws.iter_rows(min_row=hdr_row+1):
+            tc=ws.cell(row[0].row,1).value
+            if not tc or not str(tc).startswith('TC-'): continue
+            key=keymap.get((t,tc))
+            if not key: continue
+            png=f'code_imgs/{key}.png'
+            if not os.path.exists(png): continue
+            ws.cell(row[0].row,16).value=None
+            im=XLImage(png)
+            im.anchor=f'P{row[0].row}'
+            ws.add_image(im)
+            h=PI.open(png).size[1]
+            ws.row_dimensions[row[0].row].height=max(ws.row_dimensions[row[0].row].height or 15, h*0.75)
+
+wb.save(DST)
+print('saved',DST)
